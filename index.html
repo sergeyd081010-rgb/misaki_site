@@ -137,16 +137,38 @@ footer a{text-decoration:none}footer a:hover{color:var(--ash)}
   </div>
 </footer>
 
-<!-- Каталог. Каждая работа: {"name":"Название","price":500,"img":"картинка","note":"подпись, необязательно"} -->
-<script id="catalog-data" type="application/json">[]</script>
+<!-- Каталог. Добавлены работы и поддержка видео -->
+<script id="catalog-data" type="application/json">
+[
+  { "name": "шприц", "price": цена: 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/1.jpg", "note": "профиль со шприцом" },
+  { "name": "чулки", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/2.jpg", "note": "профиль с чулками" },
+  { "name": "рука", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/3.jpg", "note": "профиль с рукой" },
+  { "name": "сигарета", "price": 25⭐ / 35р / 0.7грам / 0.6$, "img": "/img/4.jpg", "note": "профиль с сигаретой" },
+  { "name": "пакетик и таблетки", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/5.jpg", "note": "профиль с пакетиком и таблетками" },
+  { "name": "лезвие", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/6.jpg", "note": "профиль с лезвием" },
+  { "name": "камуфляж", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/7.jpg", "note": "профиль с камуфляжной формой" },
+  { "name": "2 устройства", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/8.jpg", "note": "профиль с двумя устройствами" },
+  { "name": "сердечко из энергетика", "price": 25⭐ / 35р / 0.7грам / 0.6$, "img": "/img/9.jpg", "note": "профиль с сердечком из энергетиков" },
+  { "name": "бутылки с алкоголем", "price": 25⭐ / 35р / 0.7грам / 0.6$, "img": "/img/10.jpg", "note": "профиль с алкоголем" },
+  { "name": "поцелуи", "price": 25⭐ / 35р / 0.7грам / 0.6$, "img": "/img/11.jpg", "note": "профиль с поцелуями на экране" },
+  { "name": "профиль с сигаретой и руками", "price": 35⭐ / 45р / 0.7грам / 0.6$, "img": "/img/12.jpg", "note": "профиль с пачкой сигарет и руками" },
+  { "name": "музыка", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/13.jpg", "note": "профиль с музыкой" },
+  { "name": "сигарета", "price": 25⭐ / 35р / 0.7грам / 0.6$, "img": "/img/14.jpg", "note": "профиль с пачкой сигарет" },
+  { "name": "видео сигарета", "price": 35⭐ / 39р / 0.7грам / 0.6$, "video": "/img/15.mp4", "note": "видео с профилем и падающими сигаретами" },
+  { "name": "видео сигарета", "price": 35⭐ / 39р / 0.7грам / 0.6$, "video": "/img/16.mp4", "note": "тоже самое, другой фильтр" },
+  { "name": "аска (евангелион)", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/17.jpg", "note": "ник на фигурке аски" },
+  { "name": "лоулайт и тетрадь смерти", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/18.jpg", "note": "профиль с фигуркой или мангой" }
+]
+</script>
 <script>
 (function(){
   var BOT="https://t.me/shop_misaki_bot", items=[];
   try{items=JSON.parse(document.getElementById("catalog-data").textContent)||[]}catch(e){}
   var grid=document.getElementById("grid");
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-  function okImg(s){return typeof s==="string"&&/^(data:image\/|https:\/\/|\/_blob\/)/.test(s)}
+  function okImg(s){return typeof s==="string"&&/^(data:image\/|https:\/\/|\/_blob\/|\/)/.test(s)}
   function price(p){return typeof p==="number"?p.toLocaleString("ru-RU")+" ₽":String(p||"")}
+  
   if(!items.length){
     document.getElementById("catsub").textContent="Каталог пополняется. Новые работы сначала выходят в канале.";
     for(var i=0;i<3;i++){
@@ -157,9 +179,32 @@ footer a{text-decoration:none}footer a:hover{color:var(--ash)}
     }
     return;
   }
+  
   items.forEach(function(it){
     var c=el("article","card glass"),m=el("div","media");
-    if(okImg(it.img)){var im=new Image();im.src=it.img;im.alt=it.name||"";im.loading="lazy";m.append(im)}
+    
+    // Проверка на видео
+    if (it.video) {
+      var v = document.createElement("video");
+      v.src = it.video;
+      v.autoplay = true;
+      v.loop = true;
+      v.muted = true;
+      v.playsInline = true;
+      v.style.width = "100%";
+      v.style.height = "100%";
+      v.style.objectFit = "cover";
+      m.append(v);
+    } 
+    // Проверка на картинку
+    else if (okImg(it.img)) {
+      var im = new Image();
+      im.src = it.img;
+      im.alt = it.name || "";
+      im.loading = "lazy";
+      m.append(im);
+    }
+    
     c.append(m);
     var b=el("div","cbody");
     b.append(el("div","cname",it.name||""));
