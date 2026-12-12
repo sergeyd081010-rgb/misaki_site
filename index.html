@@ -376,10 +376,11 @@ footer a:hover { color: var(--text); }
   window.openModal = function(item) {
     modalText.textContent = 'ты выбрал(а) "' + item.name + '". эта сигна будет отлично смотреться в твоем профиле. переходи в бота, чтобы оформить заказ.';
     
-    // Берем ссылку на пост из JSON и передаем её в бота
-    var botLink = "https://t.me/shop_misaki_bot?start=" + encodeURIComponent(item.link || "");
-    modalBtn.href = botLink; 
+    // Кодируем ссылку в Base64, чтобы Телеграм её пропустил
+    var encodedLink = btoa(item.link || ""); 
+    var botLink = "https://t.me/shop_misaki_bot?start=" + encodeURIComponent(encodedLink);
     
+    modalBtn.href = botLink; 
     modal.classList.add('active');
   }
   
