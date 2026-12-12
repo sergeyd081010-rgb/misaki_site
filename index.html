@@ -379,9 +379,15 @@ footer a:hover { color: var(--text); }
   // Модальное окно
   var modal = document.getElementById('modal');
   var modalText = document.getElementById('modal-text');
+  var modalBtn = document.getElementById('modal-btn');
   
-  window.openModal = function(itemName) {
-    modalText.textContent = 'ты выбрал(а) "' + itemName + '". эта сигна будет отлично смотреться в твоем профиле. переходи в бота, чтобы оформить заказ.';
+  window.openModal = function(item) {
+    modalText.textContent = 'ты выбрал(а) "' + item.name + '". эта сигна будет отлично смотреться в твоем профиле. переходи в бота, чтобы оформить заказ.';
+    
+    // Генерируем уникальную ссылку для этой сигны
+    var botLink = "https://t.me/shop_misaki_bot?start=" + encodeURIComponent(item.id);
+    modalBtn.href = botLink; 
+    
     modal.classList.add('active');
   }
   
@@ -389,7 +395,6 @@ footer a:hover { color: var(--text); }
     modal.classList.remove('active');
   }
   
-  // Закрытие по клику вне окна
   modal.addEventListener('click', function(e) {
     if (e.target === modal) closeModal();
   });
@@ -399,7 +404,10 @@ footer a:hover { color: var(--text); }
     return;
   }
   
-  items.forEach(function(it) {
+  items.forEach(function(it, index) {
+    // Добавляем уникальный ID для каждой сигны (если его нет в JSON)
+    if (!it.id) it.id = "signa_" + (index + 1);
+    
     var c = el("article", "card");
     var m = el("div", "media");
     
@@ -427,7 +435,7 @@ footer a:hover { color: var(--text); }
     if (it.price) b.append(el("div", "price", it.price));
     
     var a = el("button", "btn", "заказать");
-    a.onclick = function() { openModal(it.name); };
+    a.onclick = function() { openModal(it); };
     
     b.append(a);
     c.append(b);
