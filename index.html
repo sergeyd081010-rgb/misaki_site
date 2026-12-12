@@ -3,187 +3,406 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Сигны от Мисаки</title>
-<meta name="claude:search" content="Сайт магазина «Сигны от Мисаки»: каталог сигн с фото и ценами, порядок заказа, ответы на частые вопросы и ссылки на Телеграм-канал и бота. Тёмный мрачный дизайн со стеклянными карточками. Другие названия: витрина, каталог, магазин сигн.">
-<meta name="description" content="Сигны от Мисаки: каталог и заказ через Телеграм-бота.">
+<title>сигны от мисаки</title>
+<meta name="description" content="сигны от мисаки: каталог и заказ через телеграм-бота.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --void:#060607; --ash:#e4dfd8; --smoke:#8b867f; --oxblood:#8a3640;
-  --line:rgba(255,255,255,.09); --glass:rgba(255,255,255,.045);
-  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-  --sans:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  color-scheme:dark; box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+:root {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-hover: #141414;
+  --border: #222222;
+  --text: #ededed;
+  --text-muted: #777777;
+  --accent: #ffffff;
+  --radius: 12px;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--void);color:var(--ash);font:400 16px/1.65 var(--sans);overflow-x:hidden}
-a{color:inherit}
-.bg{position:fixed;inset:0;z-index:-2;background:
-  radial-gradient(55% 45% at 12% 8%,rgba(110,42,49,.38),transparent 70%),
-  radial-gradient(45% 40% at 92% 28%,rgba(52,62,82,.30),transparent 70%),
-  radial-gradient(70% 55% at 50% 108%,rgba(96,30,40,.30),transparent 70%),var(--void)}
-.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-.glass{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
-  border:1px solid var(--line);border-radius:20px;
-  -webkit-backdrop-filter:blur(18px) saturate(115%);backdrop-filter:blur(18px) saturate(115%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 24px 60px rgba(0,0,0,.55)}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:22px 0}
-.brand{font:600 1.35rem/1 var(--serif);letter-spacing:.02em;text-decoration:none}
-nav{display:flex;gap:22px;font-size:.92rem;color:var(--smoke)}
-nav a{text-decoration:none}nav a:hover,nav a:focus-visible{color:var(--ash)}
-.hero{padding:clamp(40px,9vh,110px) 0 clamp(48px,9vh,100px)}
-.slab{padding:clamp(28px,5vw,64px);max-width:860px}
-h1{margin:0 0 18px;font:500 clamp(2.9rem,10vw,6.4rem)/.95 var(--serif);letter-spacing:-.01em}
-.lead{margin:0 0 30px;max-width:46ch;color:var(--smoke);font-size:1.08rem}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:13px 24px;border-radius:999px;border:1px solid var(--line);
-  background:rgba(255,255,255,.05);color:var(--ash);text-decoration:none;font-weight:500;font-size:.95rem;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.btn:hover,.btn:focus-visible{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.09)}
-.btn.solid{background:var(--oxblood);border-color:rgba(255,255,255,.14)}
-.btn.solid:hover,.btn.solid:focus-visible{background:#9c414c}
-:focus-visible{outline:2px solid var(--ash);outline-offset:3px}
-section{padding:clamp(40px,7vw,80px) 0}
-h2{margin:0 0 8px;font:500 clamp(2rem,5vw,3rem)/1.1 var(--serif)}
-.sub{margin:0 0 32px;color:var(--smoke);max-width:56ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
-.card{overflow:hidden;display:flex;flex-direction:column}
-.media{aspect-ratio:4/5;background:linear-gradient(160deg,#17181d,#0b0b0e);display:grid;place-items:center;overflow:hidden}
-.media img{width:100%;height:100%;object-fit:cover;display:block}
-.ghost .media{font:italic 500 1.5rem var(--serif);color:rgba(228,223,216,.28)}
-.cbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.cname{font:500 1.35rem/1.2 var(--serif)}
-.note{color:var(--smoke);font-size:.88rem}
-.price{margin-top:auto;padding-top:8px;font-weight:600}
-.card .btn{margin-top:10px;text-align:center}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
-.steps li{padding:24px 22px;counter-increment:s}
-.steps li::before{content:counter(s);display:block;margin-bottom:10px;font:italic 500 2.6rem/1 var(--serif);color:var(--oxblood)}
-.steps b{display:block;margin-bottom:4px;font-weight:600}
-.steps span{color:var(--smoke);font-size:.94rem}
-footer{border-top:1px solid var(--line);margin-top:30px;padding:28px 0 40px;color:var(--smoke);font-size:.9rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
-footer a{text-decoration:none}footer a:hover{color:var(--ash)}
-.faq{display:grid;gap:12px;max-width:760px}
-.faq summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:500 1.6rem/1 var(--serif);color:var(--oxblood)}
-.faq details[open] summary::after{content:"−"}
-.faq p{margin:0;padding:0 22px 20px;color:var(--smoke)}
-.faq a{text-decoration:underline;text-underline-offset:3px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+/* шапка */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 60px;
+}
+.brand {
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: -0.03em;
+}
+nav { display: flex; gap: 24px; font-size: 0.9rem; color: var(--text-muted); }
+nav a:hover { color: var(--text); }
+
+/* главный экран */
+.hero { padding: 40px 0 80px; max-width: 600px; }
+h1 {
+  font-size: 3rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.lead { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 40px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+.btn:hover { background: var(--surface); border-color: #444; }
+.btn-solid { background: var(--accent); color: var(--bg); border: none; }
+.btn-solid:hover { background: #ccc; }
+
+/* секции */
+section { padding: 80px 0; border-top: 1px solid var(--border); }
+h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+.sub { color: var(--text-muted); margin-bottom: 40px; }
+
+/* каталог */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover {
+  border-color: #444;
+  transform: translateY(-2px);
+}
+.media {
+  aspect-ratio: 4/5;
+  background: #111;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.media img, .media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.3s ease;
+}
+.media img { opacity: 0.85; }
+.card:hover .media img { opacity: 1; }
+.cbody { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.cname { font-weight: 500; font-size: 1.05rem; margin-bottom: 4px; }
+.note { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px; }
+.price { font-weight: 600; font-size: 0.95rem; margin-top: auto; margin-bottom: 16px; }
+.card .btn { width: 100%; }
+
+/* шаги */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+.step {
+  background: var(--surface);
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.step-num {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  display: block;
+  font-weight: 600;
+}
+.step b { display: block; margin-bottom: 8px; font-weight: 500; }
+.step span { color: var(--text-muted); font-size: 0.9rem; }
+
+/* faq */
+.faq { display: grid; gap: 12px; }
+details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+summary {
+  padding: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; font-size: 1.2rem; color: var(--text-muted); }
+details[open] summary::after { content: '−'; }
+details p { padding: 0 20px 20px; color: var(--text-muted); font-size: 0.95rem; }
+
+/* футер */
+footer {
+  padding: 40px 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+footer a:hover { color: var(--text); }
+
+/* модальное окно */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 20px;
+}
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+  position: relative;
+}
+.modal-overlay.active .modal { transform: translateY(0); }
+.modal h3 { font-size: 1.5rem; margin-bottom: 16px; font-weight: 500; }
+.modal p { color: var(--text-muted); margin-bottom: 30px; line-height: 1.6; }
+.modal .btn { width: 100%; }
+.close-btn {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.close-btn:hover { color: var(--text); }
+
+@media (max-width: 600px) {
+  h1 { font-size: 2.2rem; }
+  .wrap { padding: 0 16px; }
+  header { padding: 24px 0; margin-bottom: 40px; flex-direction: column; align-items: flex-start; gap: 16px; }
+  footer { flex-direction: column; gap: 16px; }
+}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+
 <div class="wrap">
   <header>
-    <a class="brand" href="#top">Мисаки</a>
-    <nav><a href="#catalog">Каталог</a><a href="#order">Как заказать</a><a href="#faq">Вопросы</a><a href="https://t.me/signymisaki" target="_blank" rel="noopener">Канал</a></nav>
+    <a class="brand" href="#top">мисаки</a>
+    <nav>
+      <a href="#catalog">каталог</a>
+      <a href="#order">как заказать</a>
+      <a href="#faq">вопросы</a>
+      <a href="https://t.me/signymisaki" target="_blank">канал</a>
+    </nav>
   </header>
 
   <main id="top">
     <div class="hero">
-      <div class="glass slab">
-        <h1>Сигны от Мисаки</h1>
-        <p class="lead">Выбирай сигну в канале или в каталоге ниже. Заказ оформляется в боте за пару минут, фото приходят тебе в личку.</p>
-        <div class="row">
-          <a class="btn solid" href="https://t.me/shop_misaki_bot" target="_blank" rel="noopener">Оформить заказ в боте</a>
-          <a class="btn" href="https://t.me/signymisaki" target="_blank" rel="noopener">Телеграм-канал</a>
-        </div>
-      </div>
+      <h1>сигны от мисаки</h1>
+      <p class="lead">выбирай сигну в канале или в каталоге ниже. заказ оформляется в боте за пару минут, фото приходят тебе в личку.</p>
+      <a class="btn btn-solid" href="https://t.me/shop_misaki_bot" target="_blank">оформить заказ в боте</a>
     </div>
 
     <section id="catalog">
-      <h2>Каталог</h2>
-      <p class="sub" id="catsub">Свежие работы и цены. Понравилась сигна — жми «Заказать» и пришли боту ссылку на пост.</p>
+      <h2>каталог</h2>
+      <p class="sub" id="catsub">свежие работы и цены. понравилась сигна — жми «заказать» и пришли боту ссылку на пост.</p>
       <div class="grid" id="grid"></div>
     </section>
 
     <section id="order">
-      <h2>Как заказать</h2>
-      <p class="sub">Всё происходит в Телеграме, ничего скачивать не нужно.</p>
-      <ol class="steps">
-        <li class="glass"><b>Выбери сигну</b><span>Найди понравившуюся в канале и скопируй ссылку на пост.</span></li>
-        <li class="glass"><b>Открой бота</b><span>Нажми «Сделать заказ», пришли ссылку на пост, затем юзернейм, на который делаем сигну.</span></li>
-        <li class="glass"><b>Оплати</b><span>Бот пришлёт реквизиты: Keeper (GRAM), Озон или Альфа по номеру телефона, либо звёзды подарком.</span></li>
-        <li class="glass"><b>Скрин и фото</b><span>Пришли скриншот перевода. Когда оплата подтвердится, фотографии придут тебе в личку.</span></li>
-      </ol>
+      <h2>как заказать</h2>
+      <p class="sub">всё происходит в телеграме, ничего скачивать не нужно.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <b>выбери сигну</b>
+          <span>найди понравившуюся в канале и скопируй ссылку на пост.</span>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <b>открой бота</b>
+          <span>нажми «сделать заказ», пришли ссылку на пост, затем юзернейм, на который делаем сигну.</span>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <b>оплати</b>
+          <span>бот пришлёт реквизиты: keeper (gram), озон или альфа по номеру телефона, либо звёзды подарком.</span>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <b>скрин и фото</b>
+          <span>пришли скриншот перевода. когда оплата подтвердится, фотографии придут тебе в личку.</span>
+        </div>
+      </div>
     </section>
 
     <section id="faq">
-      <h2>Вопросы</h2>
-      <p class="sub">Коротко о том, что спрашивают чаще всего.</p>
+      <h2>вопросы</h2>
+      <p class="sub">коротко о том, что спрашивают чаще всего.</p>
       <div class="faq">
-        <details class="glass"><summary>Как оплатить заказ?</summary><p>Реквизиты бот присылает после оформления: Keeper (GRAM), перевод на Озон или Альфа по номеру телефона, а также звёзды подарком или тг гифт продавцу. Оплата через @send не принимается.</p></details>
-        <details class="glass"><summary>Нужен ли скриншот перевода?</summary><p>Да. После оплаты пришли боту скриншот, по нему проверяется платёж.</p></details>
-        <details class="glass"><summary>Где я получу фото?</summary><p>В личные сообщения от бота, как только оплата будет подтверждена.</p></details>
-        <details class="glass"><summary>Как узнавать о новых сигнах?</summary><p>Подпишись на <a href="https://t.me/signymisaki" target="_blank" rel="noopener">телеграм-канал</a>, новые работы сначала выходят там.</p></details>
-        <details class="glass"><summary>Остались вопросы?</summary><p>Напиши продавцу: <a href="https://t.me/misaki_tgg" target="_blank" rel="noopener">@misaki_tgg</a>.</p></details>
+        <details>
+          <summary>как оплатить заказ?</summary>
+          <p>реквизиты бот присылает после оформления: keeper (gram), перевод на озон или альфа по номеру телефона, а также звёзды подарком или тг гифт продавцу. оплата через @send не принимается.</p>
+        </details>
+        <details>
+          <summary>нужен ли скриншот перевода?</summary>
+          <p>да. после оплаты пришли боту скриншот, по нему проверяется платёж.</p>
+        </details>
+        <details>
+          <summary>где я получу фото?</summary>
+          <p>в личные сообщения от бота, как только оплата будет подтверждена.</p>
+        </details>
+        <details>
+          <summary>как узнавать о новых сигнах?</summary>
+          <p>подпишись на <a href="https://t.me/signymisaki" target="_blank">телеграм-канал</a>, новые работы сначала выходят там.</p>
+        </details>
+        <details>
+          <summary>остались вопросы?</summary>
+          <p>напиши продавцу: <a href="https://t.me/misaki_tgg" target="_blank">@misaki_tgg</a>.</p>
+        </details>
       </div>
     </section>
   </main>
-</div>
-<footer>
-  <div class="wrap">
-    <span>© Сигны от Мисаки</span>
-    <span><a href="https://t.me/signymisaki" target="_blank" rel="noopener">Канал</a> &nbsp;&nbsp; <a href="https://t.me/shop_misaki_bot" target="_blank" rel="noopener">@shop_misaki_bot</a></span>
-  </div>
-</footer>
 
-<!-- Каталог. Добавлены работы и поддержка видео -->
+  <footer>
+    <span>© сигны от мисаки</span>
+    <span><a href="https://t.me/signymisaki" target="_blank">канал</a> &nbsp;&nbsp; <a href="https://t.me/shop_misaki_bot" target="_blank">@shop_misaki_bot</a></span>
+  </footer>
+</div>
+
+<!-- Модальное окно -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <h3>отличный выбор</h3>
+    <p id="modal-text">эта сигна будет отлично смотреться в твоем профиле. переходи в бота, чтобы оформить заказ.</p>
+    <a href="https://t.me/shop_misaki_bot" class="btn btn-solid" id="modal-btn" target="_blank">перейти в бота</a>
+  </div>
+</div>
+
+<!-- Каталог -->
 <script id="catalog-data" type="application/json">
 [
-  { "name": "шприц", "price": цена: 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/1.jpg", "note": "профиль со шприцом" },
-  { "name": "чулки", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/2.jpg", "note": "профиль с чулками" },
-  { "name": "рука", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/3.jpg", "note": "профиль с рукой" },
-  { "name": "сигарета", "price": 25⭐ / 35р / 0.7грам / 0.6$, "img": "/img/4.jpg", "note": "профиль с сигаретой" },
-  { "name": "пакетик и таблетки", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/5.jpg", "note": "профиль с пакетиком и таблетками" },
-  { "name": "лезвие", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/6.jpg", "note": "профиль с лезвием" },
-  { "name": "камуфляж", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/7.jpg", "note": "профиль с камуфляжной формой" },
-  { "name": "2 устройства", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/8.jpg", "note": "профиль с двумя устройствами" },
-  { "name": "сердечко из энергетика", "price": 25⭐ / 35р / 0.7грам / 0.6$, "img": "/img/9.jpg", "note": "профиль с сердечком из энергетиков" },
-  { "name": "бутылки с алкоголем", "price": 25⭐ / 35р / 0.7грам / 0.6$, "img": "/img/10.jpg", "note": "профиль с алкоголем" },
-  { "name": "поцелуи", "price": 25⭐ / 35р / 0.7грам / 0.6$, "img": "/img/11.jpg", "note": "профиль с поцелуями на экране" },
-  { "name": "профиль с сигаретой и руками", "price": 35⭐ / 45р / 0.7грам / 0.6$, "img": "/img/12.jpg", "note": "профиль с пачкой сигарет и руками" },
-  { "name": "музыка", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/13.jpg", "note": "профиль с музыкой" },
-  { "name": "сигарета", "price": 25⭐ / 35р / 0.7грам / 0.6$, "img": "/img/14.jpg", "note": "профиль с пачкой сигарет" },
-  { "name": "видео сигарета", "price": 35⭐ / 39р / 0.7грам / 0.6$, "video": "/img/15.mp4", "note": "видео с профилем и падающими сигаретами" },
-  { "name": "видео сигарета", "price": 35⭐ / 39р / 0.7грам / 0.6$, "video": "/img/16.mp4", "note": "тоже самое, другой фильтр" },
-  { "name": "аска (евангелион)", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/17.jpg", "note": "ник на фигурке аски" },
-  { "name": "лоулайт и тетрадь смерти", "price": 15⭐ / 29р / 0.6грам / 0.5$, "img": "/img/18.jpg", "note": "профиль с фигуркой или мангой" }
+  { "name": "шприц", "price": "15⭐ / 29р", "img": "/img/1.jpg", "note": "профиль со шприцом" },
+  { "name": "чулки", "price": "15⭐ / 29р", "img": "/img/2.jpg", "note": "профиль с чулками" },
+  { "name": "рука", "price": "15⭐ / 29р", "img": "/img/3.jpg", "note": "профиль с рукой" },
+  { "name": "сигарета", "price": "25⭐ / 35р", "img": "/img/4.jpg", "note": "профиль с сигаретой" },
+  { "name": "пакетик и таблетки", "price": "15⭐ / 29р", "img": "/img/5.jpg", "note": "профиль с пакетиком и таблетками" },
+  { "name": "лезвие", "price": "15⭐ / 29р", "img": "/img/6.jpg", "note": "профиль с лезвием" },
+  { "name": "камуфляж", "price": "15⭐ / 29р", "img": "/img/7.jpg", "note": "профиль с камуфляжной формой" },
+  { "name": "2 устройства", "price": "15⭐ / 29р", "img": "/img/8.jpg", "note": "профиль с двумя устройствами" },
+  { "name": "сердечко из энергетика", "price": "25⭐ / 35р", "img": "/img/9.jpg", "note": "профиль с сердечком из энергетиков" },
+  { "name": "бутылки с алкоголем", "price": "25⭐ / 35р", "img": "/img/10.jpg", "note": "профиль с алкоголем" },
+  { "name": "поцелуи", "price": "25⭐ / 35р", "img": "/img/11.jpg", "note": "профиль с поцелуями на экране" },
+  { "name": "профиль с сигаретой и руками", "price": "35⭐ / 45р", "img": "/img/12.jpg", "note": "профиль с пачкой сигарет и руками" },
+  { "name": "музыка", "price": "15⭐ / 29р", "img": "/img/13.jpg", "note": "профиль с музыкой" },
+  { "name": "сигарета", "price": "25⭐ / 35р", "img": "/img/14.jpg", "note": "профиль с пачкой сигарет" },
+  { "name": "видео сигарета", "price": "35⭐ / 39р", "video": "/img/15.mp4", "note": "видео с профилем и падающими сигаретами" },
+  { "name": "видео сигарета", "price": "35⭐ / 39р", "video": "/img/16.mp4", "note": "тоже самое, другой фильтр" },
+  { "name": "аска (евангелион)", "price": "15⭐ / 29р", "img": "/img/17.jpg", "note": "ник на фигурке аски" },
+  { "name": "лоулайт и тетрадь смерти", "price": "15⭐ / 29р", "img": "/img/18.jpg", "note": "профиль с фигуркой или мангой" }
 ]
 </script>
+
 <script>
 (function(){
-  var BOT="https://t.me/shop_misaki_bot", items=[];
-  try{items=JSON.parse(document.getElementById("catalog-data").textContent)||[]}catch(e){}
-  var grid=document.getElementById("grid");
-  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-  function okImg(s){return typeof s==="string"&&/^(data:image\/|https:\/\/|\/_blob\/|\/)/.test(s)}
-  function price(p){return typeof p==="number"?p.toLocaleString("ru-RU")+" ₽":String(p||"")}
+  var items = [];
+  try {
+    items = JSON.parse(document.getElementById("catalog-data").textContent) || [];
+  } catch(e) {
+    console.error("Ошибка в JSON каталога:", e);
+  }
   
-  if(!items.length){
-    document.getElementById("catsub").textContent="Каталог пополняется. Новые работы сначала выходят в канале.";
-    for(var i=0;i<3;i++){
-      var g=el("article","card glass ghost");
-      g.append(el("div","media","скоро"));
-      var gb=el("div","cbody");gb.append(el("div","cname","Здесь появится сигна"),el("div","note","Следи за обновлениями в канале"));
-      g.append(gb);grid.append(g);
-    }
+  var grid = document.getElementById("grid");
+  
+  function el(t, c, x) {
+    var e = document.createElement(t);
+    if (c) e.className = c;
+    if (x != null) e.textContent = x;
+    return e;
+  }
+  
+  function okImg(s) {
+    return typeof s === "string" && /^(data:image\/|https:\/\/|\/_blob\/|\/)/.test(s);
+  }
+
+  // Модальное окно
+  var modal = document.getElementById('modal');
+  var modalText = document.getElementById('modal-text');
+  
+  window.openModal = function(itemName) {
+    modalText.textContent = 'ты выбрал(а) "' + itemName + '". эта сигна будет отлично смотреться в твоем профиле. переходи в бота, чтобы оформить заказ.';
+    modal.classList.add('active');
+  }
+  
+  window.closeModal = function() {
+    modal.classList.remove('active');
+  }
+  
+  // Закрытие по клику вне окна
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) closeModal();
+  });
+
+  if (!items.length) {
+    document.getElementById("catsub").textContent = "каталог пополняется. новые работы сначала выходят в канале.";
     return;
   }
   
-  items.forEach(function(it){
-    var c=el("article","card glass"),m=el("div","media");
+  items.forEach(function(it) {
+    var c = el("article", "card");
+    var m = el("div", "media");
     
-    // Проверка на видео
     if (it.video) {
       var v = document.createElement("video");
       v.src = it.video;
@@ -191,13 +410,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ash)}
       v.loop = true;
       v.muted = true;
       v.playsInline = true;
-      v.style.width = "100%";
-      v.style.height = "100%";
-      v.style.objectFit = "cover";
       m.append(v);
-    } 
-    // Проверка на картинку
-    else if (okImg(it.img)) {
+    } else if (okImg(it.img)) {
       var im = new Image();
       im.src = it.img;
       im.alt = it.name || "";
@@ -206,14 +420,21 @@ footer a{text-decoration:none}footer a:hover{color:var(--ash)}
     }
     
     c.append(m);
-    var b=el("div","cbody");
-    b.append(el("div","cname",it.name||""));
-    if(it.note)b.append(el("div","note",it.note));
-    if(it.price!=null&&it.price!=="")b.append(el("div","price",price(it.price)));
-    var a=el("a","btn","Заказать");a.href=BOT;a.target="_blank";a.rel="noopener";
-    b.append(a);c.append(b);grid.append(c);
+    
+    var b = el("div", "cbody");
+    b.append(el("div", "cname", it.name || ""));
+    if (it.note) b.append(el("div", "note", it.note));
+    if (it.price) b.append(el("div", "price", it.price));
+    
+    var a = el("button", "btn", "заказать");
+    a.onclick = function() { openModal(it.name); };
+    
+    b.append(a);
+    c.append(b);
+    grid.append(c);
   });
 })();
 </script>
+
 </body>
 </html>
