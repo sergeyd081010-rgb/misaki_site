@@ -376,9 +376,9 @@ footer a:hover { color: var(--text); }
     return e;
   }
 
-  function okImg(s) {
-    return typeof s === "string" && /^(data:image\/|https:\/\/|\/_blob\/|\/)/.test(s);
-  }
+function okImg(s) {
+  return typeof s === "string" && /^(data:image\/|https?:\/\/|\/_blob\/|\/|img\/)/.test(s);
+}
 
   // Модальное окно
   var modal = document.getElementById('modal');
