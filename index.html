@@ -342,7 +342,17 @@ footer a:hover { color: var(--text); }
   { "name": "видео сигарета", "price": "35⭐ / 39р", "video": "/img/15.mp4", "link": "https://t.me/signymisaki/35?single", "note": "видео с профилем и падающими сигаретами" },
   { "name": "видео сигарета", "price": "35⭐ / 39р", "video": "/img/16.mp4", "link": "https://t.me/signymisaki/36", "note": "тоже самое, другой фильтр" },
   { "name": "аска (евангелион)", "price": "15⭐ / 29р", "img": "/img/17.jpg", "link": "https://t.me/signymisaki/37", "note": "ник на фигурке аски" },
-  { "name": "лоулайт и тетрадь смерти", "price": "15⭐ / 29р", "img": "/img/18.jpg", "link": "https://t.me/signymisaki/38", "note": "профиль с фигуркой или мангой" }
+  { "name": "лоулайт и тетрадь смерти", "price": "15⭐ / 29р", "img": "/img/18.jpg", "link": "https://t.me/signymisaki/38", "note": "профиль с фигуркой или мангой" },
+  { "name": "дота 2", "price": "25⭐ / 35р", "img": "/img/20.jpg", "link": "https://t.me/signymisaki/151", "note": "профиль с дотой" },
+  { "name": "пистолет", "price": "25⭐ / 35р", "img": "/img/21.jpg", "link": "https://t.me/signymisaki/178", "note": "профиль с пистолетом" },
+  { "name": "2 пистолета", "price": "30⭐ / 39р", "img": "/img/22.jpg", "link": "https://t.me/signymisaki/179", "note": "профиль с 2 пистолетами" },
+  { "name": "ник на пистолете", "price": "25⭐ / 35р", "img": "/img/23.jpg", "link": "https://t.me/signymisaki/180", "note": "ваш ник на пистолете" },
+  { "name": "ник с ножом", "price": "15⭐ / 29р", "img": "/img/24.jpg", "link": "https://t.me/signymisaki/182", "note": "ваш ник на ноже" },
+  { "name": "аниме", "price": "15⭐ / 29р", "img": "/img/25.jpg", "link": "https://t.me/signymisaki/220", "note": "профиль с аниме персонажем" },
+  { "name": "дота 2 с сердечком", "price": "25⭐ / 35р", "img": "/img/26.jpg", "link": "https://t.me/signymisaki/221", "note": "профиль с сердечком из доты" },
+  { "name": "видео с елкой", "price": "35⭐ / 39р", "video": "/img/27.mp4", "link": "https://t.me/signymisaki/222?single", "note": "профиль с елкой" },
+  { "name": "видео с елкой", "price": "35⭐ / 39р", "video": "/img/28.mp4", "link": "https://t.me/signymisaki/223?single", "note": "профиль с елкой 1:1" },
+  { "name": "сигарета", "price": "25⭐ / 29р", "img": "/img/29.jpg", "link": "https://t.me/signymisaki/224", "note": "профиль с пачкой сигарет" }
 ]
 </script>
 
@@ -354,16 +364,16 @@ footer a:hover { color: var(--text); }
   } catch(e) {
     console.error("Ошибка в JSON каталога:", e);
   }
-  
+
   var grid = document.getElementById("grid");
-  
+
   function el(t, c, x) {
     var e = document.createElement(t);
     if (c) e.className = c;
     if (x != null) e.textContent = x;
     return e;
   }
-  
+
   function okImg(s) {
     return typeof s === "string" && /^(data:image\/|https:\/\/|\/_blob\/|\/)/.test(s);
   }
@@ -372,22 +382,22 @@ footer a:hover { color: var(--text); }
   var modal = document.getElementById('modal');
   var modalText = document.getElementById('modal-text');
   var modalBtn = document.getElementById('modal-btn');
-  
+
   window.openModal = function(item) {
     modalText.textContent = 'ты выбрал(а) "' + item.name + '". эта сигна будет отлично смотреться в твоем профиле. переходи в бота, чтобы оформить заказ.';
-    
-    // Кодируем ссылку в Base64, чтобы Телеграм её пропустил
-    var encodedLink = btoa(item.link || ""); 
-    var botLink = "https://t.me/shop_misaki_bot?start=" + encodeURIComponent(encodedLink);
-    
-    modalBtn.href = botLink; 
+
+    // Кодируем ссылку в безопасный для Телеграма вид (base64 без символов + / =)
+    var encodedLink = btoa(item.link || "").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    var botLink = "https://t.me/shop_misaki_bot?start=" + encodedLink;
+
+    modalBtn.href = botLink;
     modal.classList.add('active');
   }
-  
+
   window.closeModal = function() {
     modal.classList.remove('active');
   }
-  
+
   modal.addEventListener('click', function(e) {
     if (e.target === modal) closeModal();
   });
@@ -396,14 +406,13 @@ footer a:hover { color: var(--text); }
     document.getElementById("catsub").textContent = "каталог пополняется. новые работы сначала выходят в канале.";
     return;
   }
-  
+
   items.forEach(function(it, index) {
-    // Добавляем уникальный ID для каждой сигны (если его нет в JSON)
     if (!it.id) it.id = "signa_" + (index + 1);
-    
+
     var c = el("article", "card");
     var m = el("div", "media");
-    
+
     if (it.video) {
       var v = document.createElement("video");
       v.src = it.video;
@@ -419,17 +428,17 @@ footer a:hover { color: var(--text); }
       im.loading = "lazy";
       m.append(im);
     }
-    
+
     c.append(m);
-    
+
     var b = el("div", "cbody");
     b.append(el("div", "cname", it.name || ""));
     if (it.note) b.append(el("div", "note", it.note));
     if (it.price) b.append(el("div", "price", it.price));
-    
+
     var a = el("button", "btn", "заказать");
     a.onclick = function() { openModal(it); };
-    
+
     b.append(a);
     c.append(b);
     grid.append(c);
