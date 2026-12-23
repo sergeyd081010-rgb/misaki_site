@@ -21,7 +21,7 @@
   --font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   font-family: var(--font);
   background-color: var(--bg);
@@ -46,8 +46,19 @@ header {
   font-weight: 600;
   font-size: 1.1rem;
   letter-spacing: -0.03em;
+  flex-shrink: 0;
 }
-nav { display: flex; gap: 24px; font-size: 0.9rem; color: var(--text-muted); }
+nav {
+  display: flex;
+  gap: 24px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+nav::-webkit-scrollbar { display: none; }
+nav a { white-space: nowrap; }
 nav a:hover { color: var(--text); }
 
 .hero { padding: 40px 0 80px; max-width: 600px; }
@@ -72,6 +83,7 @@ h1 {
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text);
+  min-height: 44px;
 }
 .btn:hover { background: var(--surface); border-color: #444; }
 .btn-solid { background: var(--accent); color: var(--bg); border: none; }
@@ -85,8 +97,7 @@ h2 {
   margin-bottom: 12px;
 }
 .sub { color: var(--text-muted); margin-bottom: 40px; }
-
-/* ===== Комбо ===== */
+  /* ===== Комбо ===== */
 .combo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -108,13 +119,14 @@ h2 {
   border-color: #6b2b3f;
   background: linear-gradient(180deg, #12060a 0%, var(--surface) 60%);
 }
+/* фото комбо НЕ обрезается — показывается целиком */
 .combo-img {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  height: auto;
+  display: block;
   border-radius: 8px;
   margin-bottom: 14px;
-  display: block;
+  border: 1px solid var(--border);
 }
 .combo-badge {
   align-self: flex-start;
@@ -297,12 +309,107 @@ footer a:hover { color: var(--text); }
 }
 .close-btn:hover { color: var(--text); }
 
-@media (max-width: 600px) {
-  h1 { font-size: 2.2rem; }
-  .wrap { padding: 0 16px; }
-  header { padding: 24px 0; margin-bottom: 40px; flex-direction: column; align-items: flex-start; gap: 16px; }
-  footer { flex-direction: column; gap: 16px; }
-  .combo-grid { grid-template-columns: 1fr; }
+/* ===== МОБИЛКА ===== */
+@media (max-width: 700px) {
+  body { font-size: 14px; }
+  .wrap { padding: 0 14px; }
+
+  header {
+    padding: 16px 0;
+    margin-bottom: 28px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .brand { font-size: 1rem; }
+  nav {
+    gap: 14px;
+    font-size: 0.82rem;
+    width: 100%;
+    padding-bottom: 2px;
+  }
+
+  .hero { padding: 20px 0 36px; }
+  h1 { font-size: 1.9rem; margin-bottom: 12px; }
+  .lead { font-size: 0.95rem; margin-bottom: 20px; }
+  .hero .btn { width: 100%; }
+
+  section { padding: 36px 0; }
+  h2 { font-size: 1.35rem; }
+  .sub { margin-bottom: 20px; font-size: 0.9rem; }
+
+  /* комбо — 1 колонка, компактно, фото целиком */
+  .combo-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .combo-card {
+    padding: 12px 12px 14px;
+  }
+  .combo-img {
+    margin-bottom: 10px;
+    border-radius: 8px;
+  }
+  .combo-badge {
+    font-size: .66rem;
+    padding: 3px 8px;
+    margin-bottom: 8px;
+  }
+  .combo-card h3 { font-size: 1rem; margin-bottom: 8px; }
+  .combo-list { gap: 4px; margin-bottom: 12px; font-size: .82rem; }
+  .combo-list li { padding-left: 14px; }
+  .combo-list li::before { width: 5px; height: 5px; top: .5em; }
+  .combo-price { margin-bottom: 10px; }
+  .combo-now { font-size: 1.1rem; }
+
+  /* каталог — 2 колонки, компактные карточки */
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .card { border-radius: 10px; }
+  .media { aspect-ratio: 4/5; }
+  .cbody { padding: 10px 10px 12px; }
+  .cname { font-size: .88rem; margin-bottom: 2px; }
+  .note { font-size: .72rem; margin-bottom: 6px; line-height: 1.35; }
+  .price { font-size: .82rem; margin-bottom: 8px; }
+  .card .btn {
+    padding: 8px 10px;
+    font-size: .8rem;
+    min-height: 36px;
+    border-radius: 10px;
+  }
+
+  /* шаги — 1 колонка */
+  .steps { grid-template-columns: 1fr; gap: 10px; }
+  .step { padding: 14px; }
+  .step-num { font-size: .72rem; margin-bottom: 6px; }
+  .step b { font-size: .92rem; margin-bottom: 4px; }
+  .step span { font-size: .82rem; }
+
+  /* faq */
+  summary { padding: 14px; font-size: .92rem; }
+  details p { padding: 0 14px 14px; font-size: .85rem; }
+
+  footer {
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 0;
+    font-size: .82rem;
+  }
+
+  .modal { padding: 24px 20px; }
+  .modal h3 { font-size: 1.2rem; margin-bottom: 10px; }
+  .modal p { font-size: .88rem; margin-bottom: 20px; }
+}
+
+/* очень узкие экраны — чуть ещё ужать */
+@media (max-width: 360px) {
+  .grid { gap: 8px; }
+  .cname { font-size: .8rem; }
+  .note { font-size: .68rem; }
+  .card .btn { font-size: .75rem; padding: 7px 8px; }
 }
 </style>
 </head>
@@ -471,7 +578,6 @@ footer a:hover { color: var(--text); }
     <a href="https://t.me/shop_misaki_bot" class="btn btn-solid" id="modal-btn" target="_blank">перейти в бота</a>
   </div>
 </div>
-
 <!-- Каталог -->
 <script id="catalog-data" type="application/json">
 [
