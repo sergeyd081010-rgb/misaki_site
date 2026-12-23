@@ -7,7 +7,7 @@
 <meta name="description" content="сигны от мисаки: каталог и заказ через телеграм-бота.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #000000;
@@ -21,6 +21,7 @@
   --neon-soft: rgba(255, 61, 127, .18);
   --radius: 12px;
   --font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-logo: 'Playfair Display', Georgia, 'Times New Roman', serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -40,6 +41,39 @@ body {
 a { color: inherit; text-decoration: none; }
 .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 
+/* ===== Кнопка музыки ===== */
+.music-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 1200;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(10, 10, 10, .85);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .15s ease;
+  box-shadow: 0 0 0 rgba(255, 61, 127, 0);
+}
+.music-btn:hover {
+  border-color: var(--neon);
+  box-shadow: 0 0 16px rgba(255, 61, 127, .35);
+  transform: scale(1.05);
+}
+.music-btn:active { transform: scale(.95); }
+.music-btn.playing {
+  border-color: var(--neon);
+  color: var(--neon);
+  box-shadow: 0 0 16px rgba(255, 61, 127, .45);
+}
+
 /* ===== Шапка ===== */
 header {
   display: flex;
@@ -51,31 +85,61 @@ header {
   position: relative;
 }
 .brand {
-  font-weight: 600;
-  font-size: 1.15rem;
-  letter-spacing: -0.03em;
+  font-family: var(--font-logo);
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
   flex-shrink: 0;
   display: inline-flex;
   align-items: baseline;
   gap: 0;
   position: relative;
 }
-/* Анимированное лого: буква "и" мигает как электро-палочка */
+/* Стеклянная мигающая буква "и" */
 .logo-letter {
   display: inline-block;
-  color: var(--neon);
-  text-shadow:
-    0 0 6px rgba(255, 61, 127, .9),
-    0 0 14px rgba(255, 61, 127, .55);
-  animation: spark 1.8s steps(1, end) infinite;
+  position: relative;
+  font-family: var(--font-logo);
+  font-weight: 700;
+  font-style: italic;
+  color: transparent;
+  background: linear-gradient(160deg, #ffffff 0%, #ffd6e5 35%, #ff3d7f 70%, #7a1438 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 0 4px rgba(255, 61, 127, .9))
+    drop-shadow(0 0 10px rgba(255, 61, 127, .5));
+  animation: glassBlink 2.2s steps(1, end) infinite;
 }
-.logo-letter:nth-of-type(2) { animation-delay: .25s; }
-.logo-letter:nth-of-type(3) { animation-delay: .5s; }
-@keyframes spark {
-  0%, 8%, 14%, 22%, 100% { opacity: 1; text-shadow: 0 0 6px rgba(255,61,127,.9), 0 0 14px rgba(255,61,127,.55); }
-  4%, 10%, 18% { opacity: .25; text-shadow: none; }
+.logo-letter::before {
+  content: '';
+  position: absolute;
+  inset: -2px -4px;
+  border-radius: 4px;
+  background: linear-gradient(120deg, rgba(255,255,255,.25) 0%, transparent 30%, transparent 70%, rgba(255,61,127,.25) 100%);
+  opacity: .5;
+  animation: glassShine 3s ease-in-out infinite;
+  pointer-events: none;
 }
-/* лёгкое мерцание всего лого */
+@keyframes glassBlink {
+  0%, 10%, 16%, 26%, 100% {
+    opacity: 1;
+    filter:
+      drop-shadow(0 0 4px rgba(255, 61, 127, .9))
+      drop-shadow(0 0 10px rgba(255, 61, 127, .5));
+  }
+  6%, 13%, 21% {
+    opacity: .35;
+    filter:
+      drop-shadow(0 0 2px rgba(255, 61, 127, .4))
+      drop-shadow(0 0 4px rgba(255, 61, 127, .2));
+  }
+}
+@keyframes glassShine {
+  0%, 100% { opacity: .3; transform: translateX(0); }
+  50% { opacity: .7; transform: translateX(2px); }
+}
 .brand .logo-text {
   animation: logoGlow 4s ease-in-out infinite;
 }
@@ -94,41 +158,77 @@ nav {
   -webkit-overflow-scrolling: touch;
 }
 nav::-webkit-scrollbar { display: none; }
-nav a { white-space: nowrap; transition: color .2s ease; }
+nav a { white-space: nowrap; transition: color .2s ease; position: relative; }
 nav a:hover { color: var(--text); }
-
-/* ===== Гирлянда-точки под шапкой ===== */
-.garland {
-  height: 2px;
-  margin: -40px 0 40px;
-  background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
-  position: relative;
+nav a::after {
+  content: attr(data-hint);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  background: #111;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: .68rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  z-index: 50;
 }
-.garland::before {
-  content: '';
+nav a:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+  /* ===== Гирлянда (SVG-провис с лампочками) ===== */
+.garland {
+  position: relative;
+  height: 46px;
+  margin: -40px 0 20px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.garland svg {
   position: absolute;
   inset: 0;
-  background-image:
-    radial-gradient(circle, var(--neon) 0 2px, transparent 2.5px),
-    radial-gradient(circle, #ffffff 0 1.2px, transparent 1.7px);
-  background-size: 44px 2px, 66px 2px;
-  background-position: 0 0, 22px 0;
-  opacity: .7;
-  animation: garlandBlink 3.2s ease-in-out infinite;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  width: 100%;
+  height: 100%;
+  display: block;
 }
-@keyframes garlandBlink {
-  0%, 100% { opacity: .25; }
-  50% { opacity: .9; }
+.garland .wire {
+  fill: none;
+  stroke: #2a2a2a;
+  stroke-width: 1.2;
+}
+.garland .bulb {
+  transform-origin: center top;
+  animation: bulbGlow 2.6s ease-in-out infinite;
+}
+.garland .bulb:nth-child(2) { animation-delay: .3s; }
+.garland .bulb:nth-child(3) { animation-delay: .6s; }
+.garland .bulb:nth-child(4) { animation-delay: .9s; }
+.garland .bulb:nth-child(5) { animation-delay: 1.2s; }
+.garland .bulb:nth-child(6) { animation-delay: 1.5s; }
+.garland .bulb:nth-child(7) { animation-delay: 1.8s; }
+.garland .bulb:nth-child(8) { animation-delay: 2.1s; }
+.garland .bulb:nth-child(9) { animation-delay: 2.4s; }
+.garland .bulb:nth-child(10) { animation-delay: .45s; }
+.garland .bulb:nth-child(11) { animation-delay: 1.05s; }
+.garland .bulb:nth-child(12) { animation-delay: 1.65s; }
+@keyframes bulbGlow {
+  0%, 100% { opacity: .35; filter: drop-shadow(0 0 0 rgba(255,61,127,0)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 6px rgba(255,61,127,.9)); }
 }
 
 /* ===== Hero ===== */
 .hero { padding: 32px 0 64px; max-width: 620px; }
 h1 {
+  font-family: var(--font-logo);
   font-size: 3rem;
-  font-weight: 600;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   margin-bottom: 18px;
   display: inline-flex;
@@ -139,7 +239,7 @@ h1 {
 h1 .logo-letter {
   font-size: inherit;
   line-height: inherit;
-  animation-duration: 1.6s;
+  animation-duration: 2s;
 }
 .lead { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 32px; }
 .btn {
@@ -163,13 +263,15 @@ h1 .logo-letter {
 
 section { padding: 72px 0; border-top: 1px solid var(--border); position: relative; }
 h2 {
+  font-family: var(--font-logo);
   font-size: 1.7rem;
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   margin-bottom: 10px;
 }
 .sub { color: var(--text-muted); margin-bottom: 36px; }
-  /* ===== Комбо ===== */
+
+/* ===== Комбо ===== */
 .combo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -192,7 +294,7 @@ h2 {
   border-color: #5a2033;
   background: linear-gradient(180deg, #12060a 0%, var(--surface) 60%);
 }
-/* снежинка-фигурка в углу карточки комбо */
+/* снежинка на комбо */
 .combo-card::before {
   content: '';
   position: absolute;
@@ -212,7 +314,6 @@ h2 {
   50% { opacity: .5; }
   100% { transform: rotate(360deg); opacity: .25; }
 }
-/* фото комбо НЕ обрезается */
 .combo-img {
   width: 100%;
   height: auto;
@@ -234,20 +335,8 @@ h2 {
   border-radius: 999px;
   margin-bottom: 14px;
 }
-.combo-card h3 {
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: -.02em;
-  margin-bottom: 14px;
-}
-.combo-list {
-  list-style: none;
-  display: grid;
-  gap: 8px;
-  margin-bottom: 20px;
-  font-size: .9rem;
-  color: var(--text-muted);
-}
+.combo-card h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; margin-bottom: 14px; }
+.combo-list { list-style: none; display: grid; gap: 8px; margin-bottom: 20px; font-size: .9rem; color: var(--text-muted); }
 .combo-list li { position: relative; padding-left: 18px; }
 .combo-list li::before {
   content: '';
@@ -258,18 +347,8 @@ h2 {
   background: var(--neon);
   box-shadow: 0 0 6px rgba(255,61,127,.7);
 }
-.combo-price {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-top: auto;
-  margin-bottom: 16px;
-}
-.combo-now {
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: var(--accent);
-}
+.combo-price { display: flex; align-items: baseline; gap: 10px; margin-top: auto; margin-bottom: 16px; }
+.combo-now { font-size: 1.3rem; font-weight: 600; color: var(--accent); }
 .combo-card .btn { width: 100%; }
 
 /* ===== Каталог ===== */
@@ -288,25 +367,45 @@ h2 {
   flex-direction: column;
   position: relative;
 }
-.card:hover {
-  border-color: #444;
-  transform: translateY(-2px);
-}
-/* снежинка-фигурка на карточках каталога */
+.card:hover { border-color: #444; transform: translateY(-2px); }
+/* мрачная фигурка в углу карточки */
 .card::after {
   content: '';
   position: absolute;
   top: 8px; right: 8px;
-  width: 16px; height: 16px;
-  background:
-    linear-gradient(var(--neon) 0 0) center/100% 1px no-repeat,
-    linear-gradient(var(--neon) 0 0) center/1px 100% no-repeat,
-    linear-gradient(45deg, transparent 48%, var(--neon) 48% 52%, transparent 52%) center/100% 100% no-repeat,
-    linear-gradient(-45deg, transparent 48%, var(--neon) 48% 52%, transparent 52%) center/100% 100% no-repeat;
-  opacity: .25;
+  width: 22px; height: 22px;
+  opacity: .55;
   pointer-events: none;
   z-index: 2;
-  animation: snowSpin 16s linear infinite;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transition: opacity .2s ease, transform .2s ease;
+  animation: figurePulse 4s ease-in-out infinite;
+}
+.card:hover::after { opacity: 1; transform: scale(1.1); }
+@keyframes figurePulse {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255,61,127,0)); }
+  50% { filter: drop-shadow(0 0 4px rgba(255,61,127,.6)); }
+}
+/* разные фигурки по кругу */
+.card:nth-child(6n+1)::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3d7f' stroke-width='1.5'><circle cx='12' cy='9' r='5'/><path d='M9 13c0 2 1.5 4 3 4s3-2 3-4'/><circle cx='10' cy='9' r='1.2' fill='%23ff3d7f'/><circle cx='14' cy='9' r='1.2' fill='%23ff3d7f'/></svg>");
+}
+.card:nth-child(6n+2)::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3d7f' stroke-width='1.5'><path d='M12 4v16M8 8l8 8M16 8l-8 8'/><circle cx='12' cy='4' r='1.5'/></svg>");
+}
+.card:nth-child(6n+3)::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3d7f' stroke-width='1.5'><path d='M4 12c3-5 6-5 8-2 2-3 5-3 8 2-3 3-6 3-8 0-2 3-5 3-8 0z'/><circle cx='12' cy='11' r='1' fill='%23ff3d7f'/></svg>");
+}
+.card:nth-child(6n+4)::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3d7f' stroke-width='1.5'><path d='M16 4a8 8 0 1 0 4 14 7 7 0 0 1-4-14z'/></svg>");
+}
+.card:nth-child(6n+5)::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3d7f' stroke-width='1.5'><path d='M12 3v18M6 9h12'/><circle cx='12' cy='6' r='1.5'/></svg>");
+}
+.card:nth-child(6n+6)::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3d7f' stroke-width='1.5'><path d='M12 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z'/></svg>");
 }
 .media {
   aspect-ratio: 4/5;
@@ -440,10 +539,24 @@ footer a:hover { color: var(--text); }
 }
 .close-btn:hover { color: var(--text); }
 
+/* ===== Маленькие подсказки ===== */
+.hint {
+  display: inline-block;
+  font-size: .7rem;
+  color: var(--text-muted);
+  border: 1px dashed #333;
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+  opacity: .7;
+}
+
 /* ===== МОБИЛКА ===== */
 @media (max-width: 700px) {
   body { font-size: 14px; }
   .wrap { padding: 0 14px; }
+  .music-btn { top: 12px; right: 12px; width: 40px; height: 40px; font-size: 1rem; }
 
   header {
     padding: 14px 0;
@@ -452,14 +565,11 @@ footer a:hover { color: var(--text); }
     align-items: flex-start;
     gap: 10px;
   }
-  .brand { font-size: 1.05rem; }
-  nav {
-    gap: 14px;
-    font-size: 0.82rem;
-    width: 100%;
-    padding-bottom: 2px;
-  }
-  .garland { margin: -22px 0 22px; }
+  .brand { font-size: 1.15rem; }
+  nav { gap: 14px; font-size: 0.82rem; width: 100%; padding-bottom: 2px; }
+  nav a::after { display: none; }
+
+  .garland { height: 32px; margin: -18px 0 12px; }
 
   .hero { padding: 18px 0 32px; }
   h1 { font-size: 1.9rem; margin-bottom: 12px; }
@@ -489,7 +599,7 @@ footer a:hover { color: var(--text); }
   .note { font-size: .72rem; margin-bottom: 6px; line-height: 1.35; }
   .price { font-size: .82rem; margin-bottom: 8px; }
   .card .btn { padding: 8px 10px; font-size: .8rem; min-height: 36px; border-radius: 10px; }
-  .card::after { width: 12px; height: 12px; top: 6px; right: 6px; }
+  .card::after { width: 16px; height: 16px; top: 6px; right: 6px; }
   .combo-card::before { width: 16px; height: 16px; top: 8px; right: 8px; }
 
   .steps { grid-template-columns: 1fr; gap: 10px; }
@@ -518,27 +628,52 @@ footer a:hover { color: var(--text); }
 </head>
 <body>
 
+<!-- Кнопка музыки -->
+<button class="music-btn" id="musicBtn" title="включить/выключить музыку" aria-label="музыка">🎵</button>
+<audio id="bgMusic" loop preload="none">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
 <div class="wrap">
   <header>
     <a class="brand" href="#top" aria-label="сигны от мисаки">
       <span class="logo-text">с<span class="logo-letter">и</span>гны от мисаки</span>
     </a>
     <nav>
-      <a href="#combo">комбо</a>
-      <a href="#catalog">каталог</a>
-      <a href="#order">как заказать</a>
-      <a href="#faq">вопросы</a>
-      <a href="https://t.me/signymisaki" target="_blank">канал</a>
+      <a href="#combo" data-hint="новогодние наборы">комбо</a>
+      <a href="#catalog" data-hint="все сигны">каталог</a>
+      <a href="#order" data-hint="4 шага">как заказать</a>
+      <a href="#faq" data-hint="частые вопросы">вопросы</a>
+      <a href="https://t.me/signymisaki" target="_blank" data-hint="новости">канал</a>
     </nav>
   </header>
 
-  <div class="garland" aria-hidden="true"></div>
+  <!-- Гирлянда SVG -->
+  <div class="garland" aria-hidden="true">
+    <svg viewBox="0 0 1000 46" preserveAspectRatio="none">
+      <path class="wire" d="M0,6 Q250,40 500,10 T1000,6"/>
+      <g fill="#ff3d7f">
+        <circle class="bulb" cx="60" cy="14" r="3"/>
+        <circle class="bulb" cx="150" cy="24" r="3"/>
+        <circle class="bulb" cx="240" cy="30" r="3"/>
+        <circle class="bulb" cx="330" cy="28" r="3"/>
+        <circle class="bulb" cx="420" cy="20" r="3"/>
+        <circle class="bulb" cx="500" cy="12" r="3"/>
+        <circle class="bulb" cx="580" cy="20" r="3"/>
+        <circle class="bulb" cx="670" cy="28" r="3"/>
+        <circle class="bulb" cx="760" cy="30" r="3"/>
+        <circle class="bulb" cx="850" cy="24" r="3"/>
+        <circle class="bulb" cx="940" cy="14" r="3"/>
+      </g>
+    </svg>
+  </div>
 
   <main id="top">
     <div class="hero">
       <h1><span class="logo-text">с<span class="logo-letter">и</span>гны от мисаки</span></h1>
       <p class="lead">выбирай сигну в канале или в каталоге ниже. заказ оформляется в боте за пару минут, фото приходят тебе в личку.</p>
       <a class="btn btn-solid" href="https://t.me/shop_misaki_bot" target="_blank">оформить заказ в боте</a>
+      <span class="hint">заказ в тг-боте</span>
     </div>
 
     <!-- НОВОГОДНИЕ КОМБО -->
@@ -764,6 +899,31 @@ footer a:hover { color: var(--text); }
 
   modal.addEventListener('click', function(e) {
     if (e.target === modal) closeModal();
+  });
+
+  /* ===== Музыка ===== */
+  var musicBtn = document.getElementById('musicBtn');
+  var audio = document.getElementById('bgMusic');
+
+  musicBtn.addEventListener('click', function() {
+    if (audio.paused) {
+      audio.play().then(function(){
+        musicBtn.textContent = '⏸️';
+        musicBtn.classList.add('playing');
+      }).catch(function(){
+        // если файла нет или браузер заблокировал — просто покажем ошибку в консоли
+        console.warn('Не удалось воспроизвести музыку. Проверь music.mp3');
+      });
+    } else {
+      audio.pause();
+      musicBtn.textContent = '🎵';
+      musicBtn.classList.remove('playing');
+    }
+  });
+
+  audio.addEventListener('ended', function(){
+    musicBtn.textContent = '🎵';
+    musicBtn.classList.remove('playing');
   });
 
   if (!items.length) {
