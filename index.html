@@ -17,6 +17,8 @@
   --text: #ededed;
   --text-muted: #777777;
   --accent: #ffffff;
+  --neon: #ff3d7f;
+  --neon-soft: rgba(255, 61, 127, .18);
   --radius: 12px;
   --font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -30,46 +32,116 @@ body {
   font-size: 15px;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(255, 61, 127, .06) 0, transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(255, 61, 127, .05) 0, transparent 40%);
+  background-attachment: fixed;
 }
 a { color: inherit; text-decoration: none; }
 .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 
+/* ===== Шапка ===== */
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 40px 0;
+  padding: 32px 0 24px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 60px;
+  margin-bottom: 40px;
+  position: relative;
 }
 .brand {
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   letter-spacing: -0.03em;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  position: relative;
 }
+/* Анимированное лого: буква "и" мигает как электро-палочка */
+.logo-letter {
+  display: inline-block;
+  color: var(--neon);
+  text-shadow:
+    0 0 6px rgba(255, 61, 127, .9),
+    0 0 14px rgba(255, 61, 127, .55);
+  animation: spark 1.8s steps(1, end) infinite;
+}
+.logo-letter:nth-of-type(2) { animation-delay: .25s; }
+.logo-letter:nth-of-type(3) { animation-delay: .5s; }
+@keyframes spark {
+  0%, 8%, 14%, 22%, 100% { opacity: 1; text-shadow: 0 0 6px rgba(255,61,127,.9), 0 0 14px rgba(255,61,127,.55); }
+  4%, 10%, 18% { opacity: .25; text-shadow: none; }
+}
+/* лёгкое мерцание всего лого */
+.brand .logo-text {
+  animation: logoGlow 4s ease-in-out infinite;
+}
+@keyframes logoGlow {
+  0%, 100% { text-shadow: 0 0 0 rgba(255,61,127,0); }
+  50% { text-shadow: 0 0 10px rgba(255,61,127,.35); }
+}
+
 nav {
   display: flex;
-  gap: 24px;
-  font-size: 0.9rem;
+  gap: 22px;
+  font-size: 0.88rem;
   color: var(--text-muted);
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
 nav::-webkit-scrollbar { display: none; }
-nav a { white-space: nowrap; }
+nav a { white-space: nowrap; transition: color .2s ease; }
 nav a:hover { color: var(--text); }
 
-.hero { padding: 40px 0 80px; max-width: 600px; }
+/* ===== Гирлянда-точки под шапкой ===== */
+.garland {
+  height: 2px;
+  margin: -40px 0 40px;
+  background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
+  position: relative;
+}
+.garland::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, var(--neon) 0 2px, transparent 2.5px),
+    radial-gradient(circle, #ffffff 0 1.2px, transparent 1.7px);
+  background-size: 44px 2px, 66px 2px;
+  background-position: 0 0, 22px 0;
+  opacity: .7;
+  animation: garlandBlink 3.2s ease-in-out infinite;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+@keyframes garlandBlink {
+  0%, 100% { opacity: .25; }
+  50% { opacity: .9; }
+}
+
+/* ===== Hero ===== */
+.hero { padding: 32px 0 64px; max-width: 620px; }
 h1 {
   font-size: 3rem;
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.1;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0;
 }
-.lead { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 40px; }
+h1 .logo-letter {
+  font-size: inherit;
+  line-height: inherit;
+  animation-duration: 1.6s;
+}
+.lead { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 32px; }
 .btn {
   display: inline-flex;
   align-items: center;
@@ -89,14 +161,14 @@ h1 {
 .btn-solid { background: var(--accent); color: var(--bg); border: none; }
 .btn-solid:hover { background: #ccc; }
 
-section { padding: 80px 0; border-top: 1px solid var(--border); }
+section { padding: 72px 0; border-top: 1px solid var(--border); position: relative; }
 h2 {
-  font-size: 1.8rem;
+  font-size: 1.7rem;
   font-weight: 600;
   letter-spacing: -0.03em;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
-.sub { color: var(--text-muted); margin-bottom: 40px; }
+.sub { color: var(--text-muted); margin-bottom: 36px; }
   /* ===== Комбо ===== */
 .combo-grid {
   display: grid;
@@ -113,13 +185,34 @@ h2 {
   display: flex;
   flex-direction: column;
   transition: border-color .2s ease, transform .2s ease;
+  overflow: hidden;
 }
 .combo-card:hover { border-color: #444; transform: translateY(-2px); }
 .combo-card--hot {
-  border-color: #6b2b3f;
+  border-color: #5a2033;
   background: linear-gradient(180deg, #12060a 0%, var(--surface) 60%);
 }
-/* фото комбо НЕ обрезается — показывается целиком */
+/* снежинка-фигурка в углу карточки комбо */
+.combo-card::before {
+  content: '';
+  position: absolute;
+  top: 10px; right: 10px;
+  width: 22px; height: 22px;
+  background:
+    linear-gradient(var(--neon) 0 0) center/100% 1.5px no-repeat,
+    linear-gradient(var(--neon) 0 0) center/1.5px 100% no-repeat,
+    linear-gradient(45deg, transparent 48%, var(--neon) 48% 52%, transparent 52%) center/100% 100% no-repeat,
+    linear-gradient(-45deg, transparent 48%, var(--neon) 48% 52%, transparent 52%) center/100% 100% no-repeat;
+  opacity: .35;
+  pointer-events: none;
+  animation: snowSpin 12s linear infinite;
+}
+@keyframes snowSpin {
+  0% { transform: rotate(0deg); opacity: .25; }
+  50% { opacity: .5; }
+  100% { transform: rotate(360deg); opacity: .25; }
+}
+/* фото комбо НЕ обрезается */
 .combo-img {
   width: 100%;
   height: auto;
@@ -135,7 +228,7 @@ h2 {
   letter-spacing: .04em;
   text-transform: uppercase;
   color: #ff8fb3;
-  background: rgba(255, 60, 120, .12);
+  background: var(--neon-soft);
   border: 1px solid rgba(255, 60, 120, .3);
   padding: 4px 10px;
   border-radius: 999px;
@@ -162,7 +255,8 @@ h2 {
   left: 0; top: .55em;
   width: 6px; height: 6px;
   border-radius: 50%;
-  background: #ff5c8a;
+  background: var(--neon);
+  box-shadow: 0 0 6px rgba(255,61,127,.7);
 }
 .combo-price {
   display: flex;
@@ -178,6 +272,7 @@ h2 {
 }
 .combo-card .btn { width: 100%; }
 
+/* ===== Каталог ===== */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -191,10 +286,27 @@ h2 {
   transition: border-color 0.2s ease, transform 0.2s ease;
   display: flex;
   flex-direction: column;
+  position: relative;
 }
 .card:hover {
   border-color: #444;
   transform: translateY(-2px);
+}
+/* снежинка-фигурка на карточках каталога */
+.card::after {
+  content: '';
+  position: absolute;
+  top: 8px; right: 8px;
+  width: 16px; height: 16px;
+  background:
+    linear-gradient(var(--neon) 0 0) center/100% 1px no-repeat,
+    linear-gradient(var(--neon) 0 0) center/1px 100% no-repeat,
+    linear-gradient(45deg, transparent 48%, var(--neon) 48% 52%, transparent 52%) center/100% 100% no-repeat,
+    linear-gradient(-45deg, transparent 48%, var(--neon) 48% 52%, transparent 52%) center/100% 100% no-repeat;
+  opacity: .25;
+  pointer-events: none;
+  z-index: 2;
+  animation: snowSpin 16s linear infinite;
 }
 .media {
   aspect-ratio: 4/5;
@@ -212,29 +324,45 @@ h2 {
 }
 .media img { opacity: 0.85; }
 .card:hover .media img { opacity: 1; }
-.cbody { padding: 20px; display: flex; flex-direction: column; flex: 1; }
-.cname { font-weight: 500; font-size: 1.05rem; margin-bottom: 4px; }
-.note { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px; }
-.price { font-weight: 600; font-size: 0.95rem; margin-top: auto; margin-bottom: 16px; }
+.cbody { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+.cname { font-weight: 500; font-size: 1.02rem; margin-bottom: 4px; }
+.note { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 12px; }
+.price { font-weight: 600; font-size: 0.92rem; margin-top: auto; margin-bottom: 14px; }
 .card .btn { width: 100%; }
 
+/* ===== Шаги ===== */
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
 .step {
   background: var(--surface);
   padding: 24px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.step::before {
+  content: '';
+  position: absolute;
+  bottom: -12px; right: -12px;
+  width: 40px; height: 40px;
+  background:
+    linear-gradient(var(--neon) 0 0) center/100% 1px no-repeat,
+    linear-gradient(var(--neon) 0 0) center/1px 100% no-repeat;
+  opacity: .2;
+  animation: snowSpin 20s linear infinite;
 }
 .step-num {
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: var(--neon);
   margin-bottom: 12px;
   display: block;
   font-weight: 600;
+  letter-spacing: .05em;
 }
 .step b { display: block; margin-bottom: 8px; font-weight: 500; }
 .step span { color: var(--text-muted); font-size: 0.9rem; }
 
+/* ===== FAQ ===== */
 .faq { display: grid; gap: 12px; }
 details {
   background: var(--surface);
@@ -252,10 +380,11 @@ summary {
   align-items: center;
 }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: '+'; font-size: 1.2rem; color: var(--text-muted); }
+summary::after { content: '+'; font-size: 1.2rem; color: var(--neon); transition: transform .2s ease; }
 details[open] summary::after { content: '−'; }
 details p { padding: 0 20px 20px; color: var(--text-muted); font-size: 0.95rem; }
 
+/* ===== Футер ===== */
 footer {
   padding: 40px 0;
   border-top: 1px solid var(--border);
@@ -266,11 +395,12 @@ footer {
 }
 footer a:hover { color: var(--text); }
 
+/* ===== Модалка ===== */
 .modal-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(5px);
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(6px);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -292,6 +422,7 @@ footer a:hover { color: var(--text); }
   transform: translateY(20px);
   transition: transform 0.3s ease;
   position: relative;
+  box-shadow: 0 0 40px rgba(255,61,127,.08);
 }
 .modal-overlay.active .modal { transform: translateY(0); }
 .modal h3 { font-size: 1.5rem; margin-bottom: 16px; font-weight: 500; }
@@ -315,47 +446,34 @@ footer a:hover { color: var(--text); }
   .wrap { padding: 0 14px; }
 
   header {
-    padding: 16px 0;
-    margin-bottom: 28px;
+    padding: 14px 0;
+    margin-bottom: 22px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px;
   }
-  .brand { font-size: 1rem; }
+  .brand { font-size: 1.05rem; }
   nav {
     gap: 14px;
     font-size: 0.82rem;
     width: 100%;
     padding-bottom: 2px;
   }
+  .garland { margin: -22px 0 22px; }
 
-  .hero { padding: 20px 0 36px; }
+  .hero { padding: 18px 0 32px; }
   h1 { font-size: 1.9rem; margin-bottom: 12px; }
   .lead { font-size: 0.95rem; margin-bottom: 20px; }
   .hero .btn { width: 100%; }
 
-  section { padding: 36px 0; }
-  h2 { font-size: 1.35rem; }
+  section { padding: 32px 0; }
+  h2 { font-size: 1.3rem; }
   .sub { margin-bottom: 20px; font-size: 0.9rem; }
 
-  /* комбо — 1 колонка, компактно, фото целиком */
-  .combo-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    margin-bottom: 16px;
-  }
-  .combo-card {
-    padding: 12px 12px 14px;
-  }
-  .combo-img {
-    margin-bottom: 10px;
-    border-radius: 8px;
-  }
-  .combo-badge {
-    font-size: .66rem;
-    padding: 3px 8px;
-    margin-bottom: 8px;
-  }
+  .combo-grid { grid-template-columns: 1fr; gap: 14px; margin-bottom: 16px; }
+  .combo-card { padding: 12px 12px 14px; }
+  .combo-img { margin-bottom: 10px; border-radius: 8px; }
+  .combo-badge { font-size: .66rem; padding: 3px 8px; margin-bottom: 8px; }
   .combo-card h3 { font-size: 1rem; margin-bottom: 8px; }
   .combo-list { gap: 4px; margin-bottom: 12px; font-size: .82rem; }
   .combo-list li { padding-left: 14px; }
@@ -363,48 +481,33 @@ footer a:hover { color: var(--text); }
   .combo-price { margin-bottom: 10px; }
   .combo-now { font-size: 1.1rem; }
 
-  /* каталог — 2 колонки, компактные карточки */
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .card { border-radius: 10px; }
   .media { aspect-ratio: 4/5; }
   .cbody { padding: 10px 10px 12px; }
   .cname { font-size: .88rem; margin-bottom: 2px; }
   .note { font-size: .72rem; margin-bottom: 6px; line-height: 1.35; }
   .price { font-size: .82rem; margin-bottom: 8px; }
-  .card .btn {
-    padding: 8px 10px;
-    font-size: .8rem;
-    min-height: 36px;
-    border-radius: 10px;
-  }
+  .card .btn { padding: 8px 10px; font-size: .8rem; min-height: 36px; border-radius: 10px; }
+  .card::after { width: 12px; height: 12px; top: 6px; right: 6px; }
+  .combo-card::before { width: 16px; height: 16px; top: 8px; right: 8px; }
 
-  /* шаги — 1 колонка */
   .steps { grid-template-columns: 1fr; gap: 10px; }
   .step { padding: 14px; }
   .step-num { font-size: .72rem; margin-bottom: 6px; }
   .step b { font-size: .92rem; margin-bottom: 4px; }
   .step span { font-size: .82rem; }
 
-  /* faq */
   summary { padding: 14px; font-size: .92rem; }
   details p { padding: 0 14px 14px; font-size: .85rem; }
 
-  footer {
-    flex-direction: column;
-    gap: 8px;
-    padding: 24px 0;
-    font-size: .82rem;
-  }
+  footer { flex-direction: column; gap: 8px; padding: 24px 0; font-size: .82rem; }
 
   .modal { padding: 24px 20px; }
   .modal h3 { font-size: 1.2rem; margin-bottom: 10px; }
   .modal p { font-size: .88rem; margin-bottom: 20px; }
 }
 
-/* очень узкие экраны — чуть ещё ужать */
 @media (max-width: 360px) {
   .grid { gap: 8px; }
   .cname { font-size: .8rem; }
@@ -417,7 +520,9 @@ footer a:hover { color: var(--text); }
 
 <div class="wrap">
   <header>
-    <a class="brand" href="#top">мисаки</a>
+    <a class="brand" href="#top" aria-label="сигны от мисаки">
+      <span class="logo-text">с<span class="logo-letter">и</span>гны от мисаки</span>
+    </a>
     <nav>
       <a href="#combo">комбо</a>
       <a href="#catalog">каталог</a>
@@ -427,9 +532,11 @@ footer a:hover { color: var(--text); }
     </nav>
   </header>
 
+  <div class="garland" aria-hidden="true"></div>
+
   <main id="top">
     <div class="hero">
-      <h1>сигны от мисаки</h1>
+      <h1><span class="logo-text">с<span class="logo-letter">и</span>гны от мисаки</span></h1>
       <p class="lead">выбирай сигну в канале или в каталоге ниже. заказ оформляется в боте за пару минут, фото приходят тебе в личку.</p>
       <a class="btn btn-solid" href="https://t.me/shop_misaki_bot" target="_blank">оформить заказ в боте</a>
     </div>
@@ -486,7 +593,7 @@ footer a:hover { color: var(--text); }
         </article>
 
         <article class="combo-card">
-          <img class="combo-img" src="img/combo4.jpg" alt="комбо №4: 12 месяцев premium, 3 сигны">
+          <img class="combo-img" src="img/combo4.jpg" alt="комбо №4: 12 месяцев premium, 5 сигн">
           <span class="combo-badge">комбо №4</span>
           <h3>12 месяцев premium</h3>
           <ul class="combo-list">
@@ -639,18 +746,14 @@ footer a:hover { color: var(--text); }
     return typeof s === "string" && /^(data:image\/|https?:\/\/|\/_blob\/|\/|img\/)/.test(s);
   }
 
-  // Модальное окно
   var modal = document.getElementById('modal');
   var modalText = document.getElementById('modal-text');
   var modalBtn = document.getElementById('modal-btn');
 
   window.openModal = function(item) {
     modalText.textContent = 'ты выбрал(а) "' + item.name + '". эта сигна будет отлично смотреться в твоем профиле. переходи в бота, чтобы оформить заказ.';
-
-    // Кодируем ссылку в безопасный для Телеграма вид (base64 без символов + / =)
     var encodedLink = btoa(item.link || "").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     var botLink = "https://t.me/shop_misaki_bot?start=" + encodedLink;
-
     modalBtn.href = botLink;
     modal.classList.add('active');
   }
