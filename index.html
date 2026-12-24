@@ -258,48 +258,80 @@ h2 { font-family: var(--font-logo); font-size: 1.7rem; font-weight: 600; letter-
 .combo-now { font-size: 1.3rem; font-weight: 600; color: var(--accent); }
 .combo-card .btn { width: 100%; }
 
-/* ===== Звёзды ===== */
-.stars-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; }
-.star-card {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  transition: border-color .2s ease, transform .2s ease;
-  overflow: hidden;
-}
-.star-card:hover { border-color: #444; transform: translateY(-2px); }
-.star-card--top { border-color: #5a2033; background: linear-gradient(180deg, #12060a 0%, var(--surface) 60%); }
-.star-media {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  overflow: hidden;
-  margin-bottom: 10px;
-  display: block;
-}
-.star-media svg { width: 100%; height: 100%; display: block; }
-.star-badge {
-  align-self: flex-start;
-  font-size: .66rem;
-  font-weight: 600;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: #ffd166;
-  background: rgba(255, 209, 102, .1);
-  border: 1px solid rgba(255, 209, 102, .3);
-  padding: 3px 8px;
-  border-radius: 999px;
-  margin-bottom: 8px;
-}
-.star-name { font-weight: 600; font-size: 1rem; margin-bottom: 4px; color: var(--accent); }
-.star-note { color: var(--text-muted); font-size: .76rem; margin-bottom: 8px; }
-.star-price { font-weight: 600; font-size: .9rem; color: var(--accent); margin-top: auto; margin-bottom: 10px; }
-.star-card .btn { width: 100%; }
+  /* ===== Звёзды ===== */
+  var starPacks = [
+    { stars: 13,   rub: 23,   hue: 320 },
+    { stars: 21,   rub: 39,   hue: 300 },
+    { stars: 43,   rub: 69,   hue: 280 },
+    { stars: 85,   rub: 119,  hue: 260 },
+    { stars: 98,   rub: 159,  hue: 340 },
+    { stars: 170,  rub: 219,  hue: 250 },
+    { stars: 298,  rub: 449,  hue: 310 },
+    { stars: 510,  rub: 790,  hue: 290 },
+    { stars: 808,  rub: 1190, hue: 330 },
+    { stars: 1020, rub: 1490, hue: 270 },
+    { stars: 2500, rub: 3490, hue: 350, top: true }
+  ];
+
+  function starSvg(pack, idx) {
+    var h = pack.hue;
+    var numSize = pack.stars >= 1000 ? 34 : pack.stars >= 100 ? 42 : 52;
+    return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs>' +
+        '<radialGradient id="g' + idx + '" cx="50%" cy="45%" r="70%">' +
+          '<stop offset="0%" stop-color="hsl(' + h + ',90%,26%)"/>' +
+          '<stop offset="100%" stop-color="#050505"/>' +
+        '</radialGradient>' +
+      '</defs>' +
+      '<rect width="200" height="200" fill="url(#g' + idx + ')"/>' +
+      '<circle cx="100" cy="100" r="74" fill="none" stroke="hsl(' + h + ',100%,65%)" stroke-opacity=".22" stroke-width="1"/>' +
+      '<text x="100" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="' + numSize + '" font-weight="700" fill="#ffffff" opacity=".95">' + pack.stars + '</text>' +
+      '<text x="100" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="600" fill="hsl(' + h + ',100%,72%)">⭐</text>' +
+      '<text x="100" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="hsl(' + h + ',100%,80%)" opacity=".75">telegram stars</text>' +
+    '</svg>';
+  }
+
+  var starsGrid = document.getElementById('starsGrid');
+  starPacks.forEach(function(pack, idx) {
+    var a = document.createElement('article');
+    a.className = 'star-card' + (pack.top ? ' star-card--top' : '');
+    a.title = 'пакет ' + pack.stars + ' звёзд';
+
+    var media = document.createElement('div');
+    media.className = 'star-media';
+    media.innerHTML = starSvg(pack, idx);
+    a.appendChild(media);
+
+    var badge = document.createElement('span');
+    badge.className = 'star-badge';
+    badge.textContent = pack.top ? 'макс пакет' : 'пакет';
+    a.appendChild(badge);
+
+    var nm = document.createElement('div');
+    nm.className = 'star-name';
+    nm.textContent = pack.stars + ' звёзд';
+    a.appendChild(nm);
+
+    var nt = document.createElement('div');
+    nt.className = 'star-note';
+    nt.textContent = 'telegram stars';
+    a.appendChild(nt);
+
+    var pr = document.createElement('div');
+    pr.className = 'star-price';
+    pr.textContent = pack.rub + ' ₽';
+    a.appendChild(pr);
+
+    var btn = document.createElement('a');
+    btn.className = 'btn btn-solid';
+    btn.href = 'https://t.me/misaki_tgg';
+    btn.target = '_blank';
+    btn.rel = 'noopener';
+    btn.textContent = 'купить';
+    a.appendChild(btn);
+
+    starsGrid.appendChild(a);
+  });
 
 /* ===== Каталог ===== */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
