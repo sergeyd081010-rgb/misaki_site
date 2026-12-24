@@ -777,57 +777,34 @@ footer a:hover { color: var(--text); }
 (function(){
   /* ===== Звёзды ===== */
   var starPacks = [
-    { rub: 23,   hue: 320, count: 1 },
-    { rub: 39,   hue: 300, count: 2 },
-    { rub: 69,   hue: 280, count: 3 },
-    { rub: 119,  hue: 260, count: 5 },
-    { rub: 159,  hue: 340, count: 6 },
-    { rub: 219,  hue: 250, count: 7 },
-    { rub: 449,  hue: 310, count: 9 },
-    { rub: 790,  hue: 290, count: 11 },
-    { rub: 1190, hue: 330, count: 13 },
-    { rub: 1490, hue: 270, count: 15 },
-    { rub: 3490, hue: 350, count: 18, top: true }
+    { stars: 13,   rub: 23,   hue: 320 },
+    { stars: 21,   rub: 39,   hue: 300 },
+    { stars: 43,   rub: 69,   hue: 280 },
+    { stars: 85,   rub: 119,  hue: 260 },
+    { stars: 98,   rub: 159,  hue: 340 },
+    { stars: 170,  rub: 219,  hue: 250 },
+    { stars: 298,  rub: 449,  hue: 310 },
+    { stars: 510,  rub: 790,  hue: 290 },
+    { stars: 808,  rub: 1190, hue: 330 },
+    { stars: 1020, rub: 1490, hue: 270 },
+    { stars: 2500, rub: 3490, hue: 350, top: true }
   ];
 
   function starSvg(pack, idx) {
     var h = pack.hue;
-    var n = pack.count;
-    var stars = '';
-    for (var i = 0; i < n; i++) {
-      var angle = (Math.PI * 2 * i) / n - Math.PI / 2;
-      var r = 42 + (i % 3) * 12;
-      var cx = 100 + Math.cos(angle) * r;
-      var cy = 100 + Math.sin(angle) * r;
-      var size = 5 + (i % 4) * 2.5;
-      stars += '<path d="M' + cx + ' ' + (cy - size) +
-        ' L' + (cx + size * 0.3) + ' ' + (cy - size * 0.3) +
-        ' L' + (cx + size) + ' ' + cy +
-        ' L' + (cx + size * 0.3) + ' ' + (cy + size * 0.3) +
-        ' L' + cx + ' ' + (cy + size) +
-        ' L' + (cx - size * 0.3) + ' ' + (cy + size * 0.3) +
-        ' L' + (cx - size) + ' ' + cy +
-        ' L' + (cx - size * 0.3) + ' ' + (cy - size * 0.3) +
-        ' Z" fill="hsl(' + h + ',100%,' + (70 + (i % 3) * 8) + '%)" opacity="' + (0.55 + (i % 3) * 0.15) + '"/>';
-    }
+    var numSize = pack.stars >= 1000 ? 34 : pack.stars >= 100 ? 42 : 52;
     return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">' +
       '<defs>' +
-        '<radialGradient id="g' + idx + '" cx="50%" cy="45%" r="65%">' +
-          '<stop offset="0%" stop-color="hsl(' + h + ',90%,28%)"/>' +
+        '<radialGradient id="g' + idx + '" cx="50%" cy="45%" r="70%">' +
+          '<stop offset="0%" stop-color="hsl(' + h + ',90%,26%)"/>' +
           '<stop offset="100%" stop-color="#050505"/>' +
         '</radialGradient>' +
-        '<linearGradient id="f' + idx + '" x1="0" y1="0" x2="1" y2="1">' +
-          '<stop offset="0%" stop-color="hsl(' + h + ',100%,75%)"/>' +
-          '<stop offset="100%" stop-color="hsl(' + h + ',100%,45%)"/>' +
-        '</linearGradient>' +
       '</defs>' +
       '<rect width="200" height="200" fill="url(#g' + idx + ')"/>' +
-      '<circle cx="100" cy="100" r="72" fill="none" stroke="hsl(' + h + ',100%,65%)" stroke-opacity=".25" stroke-width="1"/>' +
-      '<circle cx="100" cy="100" r="54" fill="none" stroke="hsl(' + h + ',100%,65%)" stroke-opacity=".18" stroke-width="1"/>' +
-      stars +
-      '<circle cx="100" cy="100" r="26" fill="url(#f' + idx + ')" opacity=".92"/>' +
-      '<text x="100" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0a0a0a">' + pack.stars + '</text>' +
-      '<text x="100" y="182" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="hsl(' + h + ',100%,80%)" opacity=".8">telegram stars</text>' +
+      '<circle cx="100" cy="100" r="74" fill="none" stroke="hsl(' + h + ',100%,65%)" stroke-opacity=".22" stroke-width="1"/>' +
+      '<text x="100" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="' + numSize + '" font-weight="700" fill="#ffffff" opacity=".95">' + pack.stars + '</text>' +
+      '<text x="100" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="600" fill="hsl(' + h + ',100%,72%)">⭐</text>' +
+      '<text x="100" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="hsl(' + h + ',100%,80%)" opacity=".75">telegram stars</text>' +
     '</svg>';
   }
 
@@ -836,6 +813,7 @@ footer a:hover { color: var(--text); }
     var a = document.createElement('article');
     a.className = 'star-card' + (pack.top ? ' star-card--top' : '');
     a.title = 'пакет ' + pack.stars + ' звёзд';
+
     var media = document.createElement('div');
     media.className = 'star-media';
     media.innerHTML = starSvg(pack, idx);
@@ -858,7 +836,7 @@ footer a:hover { color: var(--text); }
 
     var pr = document.createElement('div');
     pr.className = 'star-price';
-    pr.textContent = pack.stars + '⭐ / ' + pack.rub + ' ₽';
+    pr.textContent = pack.rub + ' ₽';
     a.appendChild(pr);
 
     var btn = document.createElement('a');
