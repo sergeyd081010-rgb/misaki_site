@@ -258,80 +258,68 @@ h2 { font-family: var(--font-logo); font-size: 1.7rem; font-weight: 600; letter-
 .combo-now { font-size: 1.3rem; font-weight: 600; color: var(--accent); }
 .combo-card .btn { width: 100%; }
 
-  /* ===== Звёзды ===== */
-  var starPacks = [
-    { stars: 13,   rub: 23,   hue: 320 },
-    { stars: 21,   rub: 39,   hue: 300 },
-    { stars: 43,   rub: 69,   hue: 280 },
-    { stars: 85,   rub: 119,  hue: 260 },
-    { stars: 98,   rub: 159,  hue: 340 },
-    { stars: 170,  rub: 219,  hue: 250 },
-    { stars: 298,  rub: 449,  hue: 310 },
-    { stars: 510,  rub: 790,  hue: 290 },
-    { stars: 808,  rub: 1190, hue: 330 },
-    { stars: 1020, rub: 1490, hue: 270 },
-    { stars: 2500, rub: 3490, hue: 350, top: true }
-  ];
-
-  function starSvg(pack, idx) {
-    var h = pack.hue;
-    var numSize = pack.stars >= 1000 ? 34 : pack.stars >= 100 ? 42 : 52;
-    return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">' +
-      '<defs>' +
-        '<radialGradient id="g' + idx + '" cx="50%" cy="45%" r="70%">' +
-          '<stop offset="0%" stop-color="hsl(' + h + ',90%,26%)"/>' +
-          '<stop offset="100%" stop-color="#050505"/>' +
-        '</radialGradient>' +
-      '</defs>' +
-      '<rect width="200" height="200" fill="url(#g' + idx + ')"/>' +
-      '<circle cx="100" cy="100" r="74" fill="none" stroke="hsl(' + h + ',100%,65%)" stroke-opacity=".22" stroke-width="1"/>' +
-      '<text x="100" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="' + numSize + '" font-weight="700" fill="#ffffff" opacity=".95">' + pack.stars + '</text>' +
-      '<text x="100" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="600" fill="hsl(' + h + ',100%,72%)">⭐</text>' +
-      '<text x="100" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="hsl(' + h + ',100%,80%)" opacity=".75">telegram stars</text>' +
-    '</svg>';
-  }
-
-  var starsGrid = document.getElementById('starsGrid');
-  starPacks.forEach(function(pack, idx) {
-    var a = document.createElement('article');
-    a.className = 'star-card' + (pack.top ? ' star-card--top' : '');
-    a.title = 'пакет ' + pack.stars + ' звёзд';
-
-    var media = document.createElement('div');
-    media.className = 'star-media';
-    media.innerHTML = starSvg(pack, idx);
-    a.appendChild(media);
-
-    var badge = document.createElement('span');
-    badge.className = 'star-badge';
-    badge.textContent = pack.top ? 'макс пакет' : 'пакет';
-    a.appendChild(badge);
-
-    var nm = document.createElement('div');
-    nm.className = 'star-name';
-    nm.textContent = pack.stars + ' звёзд';
-    a.appendChild(nm);
-
-    var nt = document.createElement('div');
-    nt.className = 'star-note';
-    nt.textContent = 'telegram stars';
-    a.appendChild(nt);
-
-    var pr = document.createElement('div');
-    pr.className = 'star-price';
-    pr.textContent = pack.rub + ' ₽';
-    a.appendChild(pr);
-
-    var btn = document.createElement('a');
-    btn.className = 'btn btn-solid';
-    btn.href = 'https://t.me/misaki_tgg';
-    btn.target = '_blank';
-    btn.rel = 'noopener';
-    btn.textContent = 'купить';
-    a.appendChild(btn);
-
-    starsGrid.appendChild(a);
-  });
+/* ===== Звёзды ===== */
+.stars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.star-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color .2s ease, transform .2s ease;
+  overflow: hidden;
+}
+.star-card:hover { border-color: #444; transform: translateY(-2px); }
+.star-card--top { border-color: #5a2033; background: linear-gradient(180deg, #12060a 0%, var(--surface) 60%); }
+.star-media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 100px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050505;
+}
+.star-media svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100px;
+  max-height: 100px;
+  display: block;
+}
+.star-badge {
+  align-self: flex-start;
+  font-size: .56rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #ffd166;
+  background: rgba(255, 209, 102, .1);
+  border: 1px solid rgba(255, 209, 102, .3);
+  padding: 2px 5px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+.star-name { font-weight: 600; font-size: .78rem; margin-bottom: 2px; color: var(--accent); }
+.star-note { color: var(--text-muted); font-size: .62rem; margin-bottom: 4px; }
+.star-price { font-weight: 600; font-size: .74rem; color: var(--accent); margin-top: auto; margin-bottom: 6px; }
+.star-card .btn {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: .7rem;
+  min-height: 30px;
+  border-radius: 8px;
+}
 
 /* ===== Каталог ===== */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
@@ -470,71 +458,75 @@ footer a:hover { color: var(--text); }
 /* ===== МОБИЛКА ===== */
 @media (max-width: 700px) {
   body { font-size: 14px; }
-  .wrap { padding: 0 14px; }
-  .music-btn { top: 12px; right: 12px; width: 40px; height: 40px; font-size: 1rem; }
-  header { padding: 14px 0; margin-bottom: 22px; flex-direction: column; align-items: flex-start; gap: 10px; }
-  .brand { font-size: 1.15rem; }
-  nav { gap: 14px; font-size: 0.82rem; width: 100%; padding-bottom: 2px; }
+  .wrap { padding: 0 12px; }
+  .music-btn { top: 10px; right: 10px; width: 36px; height: 36px; font-size: .95rem; }
+  header { padding: 12px 0; margin-bottom: 18px; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .brand { font-size: 1.05rem; }
+  nav { gap: 12px; font-size: 0.78rem; width: 100%; padding-bottom: 2px; }
   nav a::after { display: none; }
-  .garland { height: 32px; margin: -18px 0 12px; }
-  .hero { padding: 18px 0 32px; }
-  h1 { font-size: 1.9rem; margin-bottom: 12px; }
-  .lead { font-size: 0.95rem; margin-bottom: 20px; }
+  .garland { height: 28px; margin: -14px 0 10px; }
+  .hero { padding: 14px 0 26px; }
+  h1 { font-size: 1.65rem; margin-bottom: 10px; }
+  .lead { font-size: 0.88rem; margin-bottom: 16px; }
   .hero .btn { width: 100%; }
-  section { padding: 32px 0; }
-  h2 { font-size: 1.3rem; }
-  .sub { margin-bottom: 20px; font-size: 0.9rem; }
-  .combo-grid { grid-template-columns: 1fr; gap: 14px; margin-bottom: 16px; }
-  .combo-card { padding: 12px 12px 14px; }
-  .combo-img { margin-bottom: 10px; border-radius: 8px; }
-  .combo-badge { font-size: .66rem; padding: 3px 8px; margin-bottom: 8px; }
-  .combo-card h3 { font-size: 1rem; margin-bottom: 8px; }
-  .combo-list { gap: 4px; margin-bottom: 12px; font-size: .82rem; }
-  .combo-list li { padding-left: 14px; }
-  .combo-list li::before { width: 5px; height: 5px; top: .5em; }
-  .combo-price { margin-bottom: 10px; }
-  .combo-now { font-size: 1.1rem; }
+  section { padding: 26px 0; }
+  h2 { font-size: 1.2rem; }
+  .sub { margin-bottom: 16px; font-size: 0.84rem; }
 
-  .stars-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .star-card { padding: 8px; border-radius: 10px; }
-  .star-media { margin-bottom: 8px; }
-  .star-badge { font-size: .6rem; padding: 2px 6px; margin-bottom: 6px; }
-  .star-name { font-size: .88rem; }
-  .star-note { font-size: .68rem; margin-bottom: 6px; }
-  .star-price { font-size: .8rem; margin-bottom: 8px; }
-  .star-card .btn { padding: 8px 10px; font-size: .78rem; min-height: 36px; border-radius: 10px; }
+  .combo-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+  .combo-card { padding: 10px 10px 12px; }
+  .combo-img { margin-bottom: 8px; }
+  .combo-badge { font-size: .6rem; padding: 2px 7px; margin-bottom: 6px; }
+  .combo-card h3 { font-size: .95rem; margin-bottom: 6px; }
+  .combo-list { gap: 3px; margin-bottom: 10px; font-size: .78rem; }
+  .combo-list li { padding-left: 12px; }
+  .combo-now { font-size: 1rem; }
 
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  /* === КОМПАКТНЫЕ ЗВЁЗДЫ НА ТЕЛЕФОНЕ === */
+  .stars-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .star-card { padding: 6px; border-radius: 8px; }
+  .star-media { max-height: 72px; margin-bottom: 4px; border-radius: 6px; }
+  .star-media svg { max-width: 72px; max-height: 72px; }
+  .star-badge { display: none; }
+  .star-name { font-size: .68rem; margin-bottom: 1px; }
+  .star-note { display: none; }
+  .star-price { font-size: .64rem; margin-bottom: 4px; }
+  .star-card .btn { padding: 5px 4px; font-size: .62rem; min-height: 26px; border-radius: 7px; }
+
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .card { border-radius: 10px; }
   .media { aspect-ratio: 4/5; }
-  .cbody { padding: 10px 10px 12px; }
-  .cname { font-size: .88rem; margin-bottom: 2px; }
-  .note { font-size: .72rem; margin-bottom: 6px; line-height: 1.35; }
-  .price { font-size: .82rem; margin-bottom: 8px; }
-  .card .btn { padding: 8px 10px; font-size: .8rem; min-height: 36px; border-radius: 10px; }
-  .card::after { width: 16px; height: 16px; top: 6px; right: 6px; }
-  .combo-card::before { width: 16px; height: 16px; top: 8px; right: 8px; }
+  .cbody { padding: 8px 8px 10px; }
+  .cname { font-size: .82rem; margin-bottom: 2px; }
+  .note { font-size: .66rem; margin-bottom: 4px; line-height: 1.3; }
+  .price { font-size: .76rem; margin-bottom: 6px; }
+  .card .btn { padding: 7px 8px; font-size: .74rem; min-height: 32px; border-radius: 9px; }
+  .card::after { width: 14px; height: 14px; top: 5px; right: 5px; }
+  .combo-card::before { width: 14px; height: 14px; top: 6px; right: 6px; }
 
-  .steps { grid-template-columns: 1fr; gap: 10px; }
-  .step { padding: 14px; }
-  .step-num { font-size: .72rem; margin-bottom: 6px; }
-  .step b { font-size: .92rem; margin-bottom: 4px; }
-  .step span { font-size: .82rem; }
-  summary { padding: 14px; font-size: .92rem; }
-  details p { padding: 0 14px 14px; font-size: .85rem; }
-  footer { flex-direction: column; gap: 8px; padding: 24px 0; font-size: .82rem; }
-  .modal { padding: 24px 20px; }
-  .modal h3 { font-size: 1.2rem; margin-bottom: 10px; }
-  .modal p { font-size: .88rem; margin-bottom: 20px; }
+  .steps { grid-template-columns: 1fr; gap: 8px; }
+  .step { padding: 12px; }
+  .step-num { font-size: .68rem; margin-bottom: 4px; }
+  .step b { font-size: .88rem; margin-bottom: 3px; }
+  .step span { font-size: .78rem; }
+  summary { padding: 12px; font-size: .88rem; }
+  details p { padding: 0 12px 12px; font-size: .82rem; }
+  footer { flex-direction: column; gap: 6px; padding: 20px 0; font-size: .78rem; }
+  .modal { padding: 22px 18px; }
+  .modal h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .modal p { font-size: .84rem; margin-bottom: 16px; }
 }
 @media (max-width: 360px) {
-  .grid { gap: 8px; }
-  .cname { font-size: .8rem; }
-  .note { font-size: .68rem; }
-  .card .btn { font-size: .75rem; padding: 7px 8px; }
-  .stars-grid { gap: 8px; }
-  .star-name { font-size: .8rem; }
-  .star-price { font-size: .74rem; }
+  .stars-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .star-card { padding: 4px; }
+  .star-media { max-height: 60px; }
+  .star-media svg { max-width: 60px; max-height: 60px; }
+  .star-name { font-size: .62rem; }
+  .star-price { font-size: .6rem; }
+  .star-card .btn { font-size: .56rem; padding: 4px 3px; min-height: 24px; }
+  .grid { gap: 6px; }
+  .cname { font-size: .76rem; }
+  .note { font-size: .62rem; }
 }
 </style>
 </head>
@@ -652,7 +644,7 @@ footer a:hover { color: var(--text); }
     <!-- ЗВЁЗДЫ -->
     <section id="stars">
       <h2>звёзды</h2>
-      <p class="sub">пакеты telegram stars. цена в рублях и звёздах, выдача после подтверждения оплаты.</p>
+      <p class="sub">пакеты telegram stars. цена в рублях, выдача после подтверждения оплаты.</p>
       <div class="stars-grid" id="starsGrid"></div>
     </section>
 
