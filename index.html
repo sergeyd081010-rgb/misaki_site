@@ -280,22 +280,19 @@ h2 { font-family: var(--font-logo); font-size: 1.7rem; font-weight: 600; letter-
 .star-media {
   width: 100%;
   aspect-ratio: 1 / 1;
-  max-height: 100px;
   border-radius: 8px;
   border: 1px solid var(--border);
   overflow: hidden;
   margin-bottom: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   background: #050505;
+  position: relative;
 }
 .star-media svg {
   width: 100%;
   height: 100%;
-  max-width: 100px;
-  max-height: 100px;
   display: block;
+  object-fit: cover;
 }
 .star-badge {
   align-self: flex-start;
@@ -320,7 +317,7 @@ h2 { font-family: var(--font-logo); font-size: 1.7rem; font-weight: 600; letter-
   min-height: 30px;
   border-radius: 8px;
 }
-
+  
 /* ===== Каталог ===== */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
 .card {
@@ -485,8 +482,8 @@ footer a:hover { color: var(--text); }
   /* === КОМПАКТНЫЕ ЗВЁЗДЫ НА ТЕЛЕФОНЕ === */
   .stars-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .star-card { padding: 6px; border-radius: 8px; }
-  .star-media { max-height: 72px; margin-bottom: 4px; border-radius: 6px; }
-  .star-media svg { max-width: 72px; max-height: 72px; }
+  .star-media { margin-bottom: 4px; border-radius: 6px; }
+  .star-media svg { width: 100%; height: 100%; }
   .star-badge { display: none; }
   .star-name { font-size: .68rem; margin-bottom: 1px; }
   .star-note { display: none; }
@@ -519,8 +516,6 @@ footer a:hover { color: var(--text); }
 @media (max-width: 360px) {
   .stars-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
   .star-card { padding: 4px; }
-  .star-media { max-height: 60px; }
-  .star-media svg { max-width: 60px; max-height: 60px; }
   .star-name { font-size: .62rem; }
   .star-price { font-size: .6rem; }
   .star-card .btn { font-size: .56rem; padding: 4px 3px; min-height: 24px; }
